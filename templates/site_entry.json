@@ -1,0 +1,21 @@
+{
+  "slug": "paper-slug",
+  "title": "Paper title",
+  "venue": "Venue",
+  "year": 2026,
+  "status": "Pavia 完成；Houston 排队",
+  "task": "任务/数据集/类别数",
+  "method": "方法一句话 + 关键模块",
+  "datasets": ["数据集与划分"],
+  "metrics": [
+    {"name": "OA", "paper": "xx", "repro": "xx", "note": "说明"}
+  ],
+  "innovations": ["创新点"],
+  "limitations": ["局限性"],
+  "logic": ["研究逻辑"],
+  "connections": ["与其他论文的联系"],
+  "future": ["可发展方向"],
+  "figures": [
+    {"src": "figures/example.png", "caption": "图注"}
+  ]
+}

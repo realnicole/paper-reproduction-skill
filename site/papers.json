@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "ldgnet",
+    "title": "Language-aware Domain Generalization Network for Cross-Scene Hyperspectral Image Classification",
+    "venue": "IEEE TGRS",
+    "year": 2023,
+    "status": "Pavia 完成（3 种子）；Houston 队列中",
+    "task": "跨场景高光谱分类：PaviaU → PaviaC，7 类（39,332 / 39,355 标注像素）",
+    "method": "图像 3D ResNet + 3 层 CLIP 文本 Transformer；粗/细粒度文本；图像—文本对比对齐；分类损失 + λ[(1-α)粗对齐 + α细对齐]",
+    "datasets": [
+      "PaviaU → PaviaC（论文 Table III 完全匹配）",
+      "Houston13 → Houston18（数据已就绪，排队）"
+    ],
+    "metrics": [
+      {
+        "name": "OA",
+        "paper": "84.83",
+        "repro": "80.70±0.85（3 种子）",
+        "note": "单次最高 81.67%；λ=1.0 80.62 vs 79.66"
+      },
+      {
+        "name": "AA",
+        "paper": "83.66*",
+        "repro": "78.65±0.56",
+        "note": "*论文由每类精度平均"
+      },
+      {
+        "name": "Kappa",
+        "paper": "81.73",
+        "repro": "76.77±0.95",
+        "note": ""
+      }
+    ],
+    "innovations": [
+      "把语言（类名 + 粗/细粒度描述）作为跨域共享语义，而不是只做图像对齐",
+      "图像—文本双流 + 监督对比式对齐；文本编码器用 CLIP ViT-B/32 初始化（3 层、33M）",
+      "粗粒度模板与细粒度描述分别对齐，α 控制两者贡献",
+      "只训练源域，目标域训练时不可见"
+    ],
+    "limitations": [
+      "目标域 OA 选最佳 epoch（转导式），真实部署拿不到目标标签",
+      "文本描述是手工模板，brick 类复现仅 54.0% vs 论文 80.5%",
+      "3 层文本编码器容量有限；每个 epoch 重建 Adam，目标 OA 波动大",
+      "公开代码不保存模型，必须加 work-copy 保存才能出分类图",
+      "单数据集/种子方差：3 种子 OA 80.70±0.85，论文没有标准差"
+    ],
+    "logic": [
+      "源域有标签、目标域无标签 → 域泛化",
+      "语言先验跨场景共享 → 图像—文本语义空间",
+      "语义对齐 → 分类头在源域训练 → 目标域直接测"
+    ],
+    "connections": [
+      "与 SDEnet 同为单源域 DG；LDGnet 用文本，SDEnet 用生成式域扩展",
+      "两篇错误互补：道路/建筑边缘与 brick 是共同难点",
+      "与 CLIP/零样本迁移、提示学习相关"
+    ],
+    "future": [
+      "prompt ensemble / 自动文本描述，针对 brick 类补描述",
+      "源域验证 + 目标域无标签置信度的模型选择，替代转导式选最佳",
+      "补 Houston/GID、多数据集与多种子",
+      "对 brick 做类不平衡/形态学增强专项"
+    ],
+    "figures": [
+      {
+        "src": "figures/08_两种方法_定性对比.png",
+        "caption": "PaviaC 定性对比（GT / LDGnet / SDEnet）"
+      },
+      {
+        "src": "figures/10_定量指标对比.png",
+        "caption": "论文 vs 复现 OA/AA/Kappa"
+      },
+      {
+        "src": "figures/14_λ对比图.png",
+        "caption": "λ 敏感性：论文 Table IX vs 复现"
+      },
+      {
+        "src": "figures/15_多种子方差.png",
+        "caption": "LDGnet 3 种子稳定性"
+      }
+    ]
+  },
+  {
+    "slug": "sdenet",
+    "title": "Single-source Domain Expansion Network for Cross-Scene Hyperspectral Image Classification",
+    "venue": "IEEE TIP",
+    "year": 2023,
+    "status": "Pavia 完成（3 种子 + 目标域最佳诊断）；Houston 队列中",
+    "task": "跨场景高光谱分类：PaviaU → PaviaC，7 类（39,332 / 39,355 标注像素）",
+    "method": "生成器做单源域扩展（语义/形态编码器 + 空间/光谱随机化 + AdaIN）；判别器分类 + 投影；SupCon + 对抗训练",
+    "datasets": [
+      "PaviaU → PaviaC（论文 Table III 完全匹配）",
+      "Houston13 → Houston18（数据已就绪，排队）"
+    ],
+    "metrics": [
+      {
+        "name": "OA",
+        "paper": "81.94±1.55",
+        "repro": "75.28±2.70（最终）/ 77.86±1.51（目标域最佳）",
+        "note": "λ=1.0 最终 79.56 / 最佳 79.63 vs 80.57"
+      },
+      {
+        "name": "AA",
+        "paper": "80.73*",
+        "repro": "73.46±1.66（最终）/ 76.31±1.15（最佳）",
+        "note": "*论文由每类精度平均"
+      },
+      {
+        "name": "Kappa",
+        "paper": "78.33±2.47",
+        "repro": "70.42±3.05（最终）/ 73.45±1.73（最佳）",
+        "note": ""
+      }
+    ],
+    "innovations": [
+      "单源域扩展：用生成器造 ED，而不是只用源域样本",
+      "语义编码器 + 形态编码器；空间/光谱随机化 + AdaIN 生成变化",
+      "判别器同时分类 + 监督对比；生成器用对抗对比推动扩展",
+      "形态学知识作为隐式域不变信息"
+    ],
+    "limitations": [
+      "按源域验证选 best.pkl：最终 76.71%，目标域训练中最好 79.60%，被覆盖",
+      "GAN 训练不稳定；λ/学习率敏感；源域验证 98% 但目标域 76–80%",
+      "brick 类两版都弱（最终 37.7%，最佳 49.2% vs 论文 72.8%）",
+      "论文 λ=0.1 > λ=1.0 的排序未稳定复现（我们的 λ=1.0 最终反而更高）",
+      "x2_tgt 计算了未使用；无目标域 checkpoint 保存"
+    ],
+    "logic": [
+      "目标域不可用于训练 → 在源域内部扩展",
+      "生成器制造空间/光谱/形态变化 → 判别器学类间不变表示",
+      "源域验证选模型 → 目标域直接测"
+    ],
+    "connections": [
+      "与 LDGnet 同为单源域 DG；互补：文本先验 vs 生成式扩展",
+      "两篇共同短板 brick；错误互补",
+      "与域随机化、AdaIN、SupCon、GAN 域泛化相关"
+    ],
+    "future": [
+      "源域验证 + 目标域无标签置信度/熵的联合模型选择",
+      "保存目标域最佳 checkpoint，作为协议诊断而非基线",
+      "补多数据集/多种子；对 brick 做专项增强",
+      "稳定 GAN：EMA、正则、早停；利用未使用的 x2_tgt"
+    ],
+    "figures": [
+      {
+        "src": "figures/08_两种方法_定性对比.png",
+        "caption": "PaviaC 定性对比（GT / LDGnet / SDEnet）"
+      },
+      {
+        "src": "figures/06_SDEnet_混淆矩阵与每类精度.png",
+        "caption": "SDEnet 混淆矩阵与每类精度"
+      },
+      {
+        "src": "figures/13_SDEnet_分类图_目标域最佳.png",
+        "caption": "目标域最佳 checkpoint 诊断"
+      },
+      {
+        "src": "figures/10_定量指标对比.png",
+        "caption": "论文 vs 复现 OA/AA/Kappa"
+      }
+    ]
+  }
+]
