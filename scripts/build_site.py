@@ -135,8 +135,8 @@ def main() -> int:
 
     method = """
     <section class="method">
-      <h2>科研方法（来自课题组资料 419–424）</h2>
-      <p class="muted">这些是论文写作/实验设计讲座的结论，不是某篇论文的实验数据；复现报告引用时要标明“参考课题组论文建议”。</p>
+      <h2>科研方法（来自论文写作/实验设计讲座资料 419–424）</h2>
+      <p class="muted">这些是论文写作/实验设计讲座的结论，不是某篇论文的实验数据；复现报告引用时要标明“参考论文写作/实验设计讲座建议”。</p>
       <div class="method-grid">
         <div><b>419 · 四种找 idea 的方式</b><br>问题导向法、打补丁法、启发/借鉴法、反直觉现象驱动法；每种都有“现状→缺陷→本文方案”的句式模板。</div>
         <div><b>420 · 实验设计清单</b><br>实验设置、参数敏感性、定量/定性/消融、t-SNE/注意力/热力图、复杂度、时间分析。<br><span class="muted">注意：420 不是网络模块图，模块设计要从论文/代码提取。</span></div>
@@ -147,6 +147,35 @@ def main() -> int:
     </section>
     """
 
+
+    stack = """
+    <section class="method">
+      <h2>七技能栈（外部，可选）</h2>
+      <p class="muted">用 <code>scripts/setup_skills.py</code> 安装；不 vendor 第三方代码；按阶段调用，外部技能不覆盖红线。</p>
+      <div class="method-grid">
+        <div><b>Supervisor-Skills</b><br>文献、idea 体检、论文逻辑/写作、审稿、Figure 设计。</div>
+        <div><b>arxiv</b><br>arXiv 搜索、元数据、PDF 下载；摘要不等于全文证据。</div>
+        <div><b>PaperBanana</b><br>方法/动机示意图草稿（位图）；关键文字/箭头人工核对。</div>
+        <div><b>figures4papers</b><br>论文级数据图（柱状/折线/热力图/多面板）。</div>
+        <div><b>paper-orchestra</b><br>idea + 实验日志 → LaTeX 初稿；引用/数字必须核验。</div>
+        <div><b>autoresearch</b><br>只用于新实验，不用于复现；独立分支/容器/GPU。</div>
+        <div><b>AI-research-SKILLs</b><br>98 个技能：写作、绘图、Idea、ARA 审计/审稿。</div>
+      </div>
+    </section>
+    """
+    patterns = """
+    <section class="method">
+      <h2>高频复现模式</h2>
+      <div class="method-grid">
+        <div><b>兼容性</b><br><code>.next()</code>、<code>weights_only</code>：优先运行期 shim，不改源码。</div>
+        <div><b>不保存模型</b><br>很多仓库没有 torch.save；工作副本补保存并记录 diff。</div>
+        <div><b>数据</b><br>v5/v7.3、keys/orientation、每类计数先对论文。</div>
+        <div><b>模型选择</b><br>target-best vs source-val；两者都报，诊断不算基线。</div>
+        <div><b>种子</b><br>至少 3 种子，报 mean±std；单次最高不是均值。</div>
+        <div><b>证据</b><br>per-class/confusion + metrics.csv source + check_evidence。</div>
+      </div>
+    </section>
+    """
     workflow = """
     <section class="workflow">
       <h2>复现工作流（C1–C7）</h2>
@@ -174,7 +203,7 @@ def main() -> int:
         "<div><b>" + generated + "</b>更新日期</div></div></div></header>"
         "<main class='wrap'><div class='toolbar'><input id='q' placeholder='搜索论文、方法、创新点…（如 brick、对比学习、SDEnet）'>"
         "<span>显示 <b id='count'>" + str(n) + "</b> / " + str(n) + "</span></div>"
-        + cards + method + workflow + "</main>"
+        + cards + method + stack + patterns + workflow + "</main>"
         "<footer class='wrap'>由 <code>scripts/build_site.py</code> 从 <code>site/papers.json</code> 生成。"
         "更新：编辑/追加 JSON → <code>python scripts/build_site.py</code>。"
         "论文数值来自论文表；复现数值来自日志/指标文件；未运行的内容不写入。</footer>"

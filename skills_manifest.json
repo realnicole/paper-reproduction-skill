@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "description": "External research skills used by paper-reproduction. These repos are not vendored; run scripts/setup_skills.py to clone them.",
+  "skills": [
+    {
+      "id": "supervisor",
+      "name": "Supervisor-Skills",
+      "repo": "https://github.com/HKUSTDial/Supervisor-Skills",
+      "subdir": null,
+      "stages": ["literature", "idea", "plan", "writing", "review", "figures"],
+      "entry": "skills/README.md",
+      "notes": "12 sub-skills: deep-research, idea-evaluator, tech-paper-template, intro-drafter, paper-writer, paper-polish, pre-submission-reviewer, figure-designer, drawio-reconstruction, rebuttal-guidance, benchmark-paper-template, vibe-research-workflow."
+    },
+    {
+      "id": "arxiv",
+      "name": "arxiv",
+      "repo": "https://github.com/boomsystel-code/openclaw-workspace",
+      "subdir": "skills/arxiv",
+      "stages": ["literature"],
+      "entry": "SKILL.md",
+      "notes": "arXiv search/get/download/recent; requires arxiv>=2.0.0; optional pymongo. Note the owner spelling: boomsystel-code."
+    },
+    {
+      "id": "paperbanana",
+      "name": "PaperBanana",
+      "repo": "https://github.com/dwzhu-pku/PaperBanana",
+      "subdir": null,
+      "stages": ["diagram"],
+      "entry": "skill/SKILL.md",
+      "notes": "Method/framework diagrams from text+caption; image-generation API key required; PNG output, not vector."
+    },
+    {
+      "id": "figures4papers",
+      "name": "figures4papers",
+      "repo": "https://github.com/ChenLiu-1996/figures4papers",
+      "subdir": null,
+      "stages": ["plots"],
+      "entry": "scientific-figure-making/SKILL.md",
+      "notes": "Paper-grade matplotlib data figures: bars, lines, heatmaps, multi-panel; no unified CLI."
+    },
+    {
+      "id": "paper-orchestra",
+      "name": "paper-orchestra",
+      "repo": "https://github.com/google-research/paper-orchestra",
+      "subdir": null,
+      "stages": ["writing"],
+      "entry": "README.md",
+      "notes": "Idea + experimental log -> LaTeX paper pipeline; Gemini/OpenAI/LaTeX dependencies; verify citations and numbers."
+    },
+    {
+      "id": "autoresearch",
+      "name": "autoresearch",
+      "repo": "https://github.com/karpathy/autoresearch",
+      "subdir": null,
+      "stages": ["new-experiments"],
+      "entry": "program.md",
+      "notes": "Single-GPU small-GPT autonomous experiment loop. NOT for paper reproduction; must run in an isolated branch/container with guardrails."
+    },
+    {
+      "id": "ai-research-skills",
+      "name": "AI-research-SKILLs",
+      "repo": "https://github.com/Orchestra-Research/AI-research-SKILLs",
+      "subdir": null,
+      "stages": ["ideation", "writing", "plots", "review", "audit"],
+      "entry": "README.md",
+      "notes": "98 SKILL.md knowledge skills; key: autoresearch, ml-paper-writing, academic-plotting, ARA compiler/research-manager/rigor-reviewer, research ideation."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ These are non-negotiable. If a step would violate them, stop and ask the user.
 5. **Critically question the result** — a high metric can come from leakage, a wrong split, a transductive model-selection protocol, or a bug. Check the protocol before celebrating the number.
 6. **Propose better approaches** — if you see a better experiment, a cleaner data protocol, or a higher-value direction, explain the reason and let the user decide. Do not silently change the plan.
 7. **Respect licenses and privacy** — record the repository license; do not upload datasets/weights that are not redistributable; do not put API keys or private data in the repo.
+8. **Sanitize public artifacts** — no local absolute paths, usernames, lab names, private dataset paths, API keys, or personal screenshots in the public skill/docs/site. Use `<workspace>`, `<skills-dir>`, `<paper-materials>` placeholders; case studies must use public papers or anonymized data.
 
 ## 2. Ask for the time budget first (C1)
 
@@ -40,6 +41,33 @@ Before cloning or planning, use `AskUserQuestion` (if available; otherwise ask i
 | 完整复现 + 对比/消融 | 1–2 周 | Multi-dataset, multi-seed, hyperparameter comparisons; ablations only if the user explicitly approves code changes |
 
 If the paper has no released weights, "仅推理" is impossible; say so and propose the training option. Record the chosen depth and the available GPU/data/time in `00_meta/meta.json`.
+
+
+## 2.5 Seven-skill stack (optional, external)
+
+This skill **orchestrates** seven external research skills; it does not vendor their code (licenses/size/upstream). Install them once:
+
+```bash
+python scripts/setup_skills.py --dest ./skills
+# if GitHub HTTPS is blocked:
+python scripts/setup_skills.py --dest ./skills --ssh
+```
+
+| id | When to use | Entry (relative to `<skills-dir>/`) |
+|---|---|---|
+| supervisor | literature, idea/plan critique, writing, review, figure design | `supervisor/skills/README.md` |
+| arxiv | related-work search, paper metadata/PDF | `arxiv/SKILL.md` |
+| paperbanana | method/motivation diagram drafts (bitmap) | `paperbanana/skill/SKILL.md` |
+| figures4papers | paper-grade data plots (bars/lines/heatmaps/multi-panel) | `figures4papers/scientific-figure-making/SKILL.md` |
+| paper-orchestra | paper draft pipeline (LaTeX), after evidence is complete | `paper-orchestra/README.md` |
+| autoresearch | **new experiments, not reproduction**; isolated branch/container/GPU | `autoresearch/program.md` |
+| ai-research-skills | ideation, ml-paper-writing, academic-plotting, ARA audit/review | `ai-research-skills/README.md` |
+
+Rules:
+- External skills **do not override the red lines**; they produce suggestions/drafts, not evidence.
+- `arxiv` abstracts are not full-text evidence; `paper-orchestra` citations, `PaperBanana` labels, and `figures4papers` numbers must be verified against the paper/logs.
+- `autoresearch` is not for reproducing someone else's paper; if used, isolate it from the paper repo.
+- Full stage mapping and invocation examples: `docs/技能集成.md`.
 
 ## 3. Repository audit without modification (C1)
 
@@ -55,6 +83,8 @@ If the paper has no released weights, "仅推理" is impossible; say so and prop
    - **suspected code bugs/compat issues** (do not patch yet): Python-version issues, deprecated APIs, hard-coded paths, missing model saving, model-selection protocol, data orientation, train/test split.
 4. Compute hashes of core files (`train`, model, dataset, loss) so later diffs are provable.
 5. If a bug is certain, report it with file:line and the exact error. Propose either a runtime shim or a minimal work-copy patch; ask the user before editing anything.
+
+6. Run `python scripts/audit_repo.py <repo>` and save its output to `01_repo_audit/auto_audit.md`; read `docs/高频复现模式.md` before deciding what to fix. The audit is read-only.
 
 ## 4. Reproduction plan
 
@@ -187,6 +217,16 @@ If yes, use `templates/ppt_outline.md` and `python-pptx`; follow the user's styl
 - Do not hold a shared server session idle; use `tmux`/`nohup`, log to files, and release the connection.
 - At the end, report: what ran, what did not, where the evidence is, and what is uncertain.
 
+## 12.5 Public sanitization
+
+Before publishing the skill, docs, site, or any report:
+
+- remove local absolute paths (`/home/...`, `C:\...`, `D:/...`), usernames, lab names, server addresses, and personal screenshots;
+- replace with `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>`;
+- case studies must use public papers or anonymized data; paper figures must be marked "论文原图，仅参考";
+- never publish API keys, private dataset paths, or the user's WeChat filenames;
+- old git history may still contain previous versions; if a clean public history is required, ask before rewriting history/force-pushing.
+
 ## 13. Minimum delivery checklist
 
 - [ ] time budget recorded; depth chosen;
@@ -200,4 +240,5 @@ If yes, use `templates/ppt_outline.md` and `python-pptx`; follow the user's styl
 - [ ] site JSON entry + rebuilt `site/index.html`;
 - [ ] `check_evidence.py` passes (or all exceptions explained);
 - [ ] asked about PPT;
+- [ ] public artifacts sanitized (no local paths/usernames/PII);
 - [ ] no core code modified; all work-copy diffs recorded.

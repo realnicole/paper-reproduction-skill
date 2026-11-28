@@ -1,63 +1,107 @@
 # paper-reproduction-skill
 
-一个面向深度学习论文复现的通用技能：从一个论文/代码仓库链接出发，按时间预算完成仓库审计、环境/数据准备、基线训练、指标与定性结果、对比实验、代码讲解、审稿/创新点分析，并持续更新一个 HTML 论文知识库。
+A general, evidence-first workflow for reproducing deep learning papers. Give it a paper or GitHub link; it asks for a time budget, audits the repo without modifying core code, prepares the environment/data, runs a baseline, records metrics/figures, supports multi-seed and hyperparameter comparisons, writes a code-reading guide and a review, updates a static knowledge site, and asks whether to generate a group-meeting deck.
 
-> 仓库：https://github.com/realnicole/paper-reproduction-skill
-> 适配：Claude Code / 支持 `SKILL.md` 的 Agent 运行时；也可作为纯方法论文档使用。
+> Repository: `https://github.com/<your-account>/paper-reproduction-skill`  
+> This is a reusable skill, not a paper-specific project. Examples in `site/` use public papers and can be replaced or deleted.
 
-## 它能做什么（C1–C7）
+## What is included
 
-| 编号 | 能力 | 在哪里 |
-|---|---|---|
-| C1 | 先问时间预算，再决定复现深度；自动完成仓库审计、环境/数据、训练、测试 | `SKILL.md` 第 2–7 节 |
-| C2 | 论文基本情况、模块设计（到文件/函数/行）、定性结果图 | `SKILL.md` 第 8 节；`templates/results_report.md` |
-| C3 | 创新点、局限性、审稿意见、基于 419–424 的新 idea 启发 | `SKILL.md` 第 8 节；`docs/论文图片理解.md`；`templates/review.md`、`innovation.md` |
-| C4 | HTML 汇总网站，每次复现追加条目并重建 | `site/`；`scripts/build_site.py`；`templates/site_entry.json` |
-| C5 | 全局红线硬编码：不改核心代码、先问再动、证据可追溯、不防御、批判性 | `SKILL.md` 第 1 节；`docs/复现检查清单.md` |
-| C6 | 产物分类归档：环境、日志、结果、指标、代码讲解、审稿、创新点 | `scripts/init_repro.py`；`SKILL.md` 第 10 节 |
-| C7 | 复现结束后主动询问是否生成组会 PPT | `SKILL.md` 第 11 节；`templates/ppt_outline.md` |
+| Path | Purpose |
+|---|---|
+| `SKILL.md` | The skill itself (C1–C7, red lines, stages, checks) |
+| `docs/技能说明.md` | Detailed trigger/output/C1–C7 mapping |
+| `docs/复现检查清单.md` | Delivery checklist |
+| `docs/技能使用手册.md` | The seven external research skills: purpose, invocation, pipelines |
+| `docs/技能集成.md` | How the seven skills plug into each reproduction stage |
+| `docs/高频复现模式.md` | Distilled reproduction pitfalls (compat, data, selection, seeds, evidence) |
+| `docs/论文图片理解.md` | How to use the paper-writing/experiment-design slides (419–424) |
+| `templates/` | Plan, logs, change log, metrics CSV, report, code guide, review, innovation, site entry, PPT outline |
+| `scripts/` | Workspace init, repo audit, evidence check, site build, skill setup |
+| `site/` | Static HTML knowledge base (`index.html`) seeded with two public-paper examples |
 
-## 安装
+## Install / trigger
 
-把整个目录复制到 Claude Code 的技能目录：
+Copy the repo to your Agent's skill directory:
 
 ```bash
-# Windows PowerShell / Git Bash 均可
-cp -r "d:/8 课题组/paper-reproduction-skill" ~/.claude/skills/paper-reproduction
+cp -r <path-to-repo> ~/.claude/skills/paper-reproduction
 ```
 
-或者让 Claude 直接读取本目录的 `SKILL.md`：
-
-> 读取 `d:/8 课题组/paper-reproduction-skill/SKILL.md`，按其中的流程复现这篇论文：<链接>
-
-## 最小使用示例
+Or reference the file directly:
 
 ```text
-读取 paper-reproduction-skill/SKILL.md。
-论文/仓库：https://github.com/...
-我每天能投入 6 小时，GPU 是 RTX 5080 16GB，数据在 D:/...。
-先问我时间预算，再开始。
+Read paper-reproduction-skill/SKILL.md and reproduce this paper: <paper-or-repo-link>
 ```
 
-技能会先问你：
+Natural-language triggers:
 
-- 仅推理/冒烟（2–4 小时）
-- 完整训练（1–3 天）
-- 完整复现 + 对比/消融（1–2 周）
+- “复现这篇论文：<repo>”
+- “跑一下这篇论文的代码，给我指标、图、代码讲解”
+- “按 paper-reproduction 复现，我有 3 天 / 1 周”
+- “先问我时间预算再开始”
 
-然后按 `repro/<paper-slug>/` 归档，最后更新 `site/index.html`。
+The first action is always a time-budget question:
 
-## 产物结构
+| Option | Time | Depth |
+|---|---|---|
+| 仅推理/冒烟 | 2–4 小时 | released weights + one dataset; no full training |
+| 完整训练（单数据集/单种子） | 1–3 天 | baseline + metrics/curves/maps |
+| 完整复现 + 对比/消融 | 1–2 周 | multi-dataset, multi-seed, hyperparameter comparisons |
+
+## The seven-skill stack (optional, external)
+
+The skill **orchestrates** seven public research-skill repos; it does not vendor them. Install once:
+
+```bash
+python scripts/setup_skills.py --dest ./skills
+# if GitHub HTTPS is blocked:
+python scripts/setup_skills.py --dest ./skills --ssh
+```
+
+| id | Role | Entry (relative to `<skills-dir>/`) |
+|---|---|---|
+| supervisor | literature, plan/idea critique, writing, review, figure design | `supervisor/skills/README.md` |
+| arxiv | related-work search, metadata/PDF | `arxiv/SKILL.md` |
+| paperbanana | method/motivation diagram drafts (bitmap) | `paperbanana/skill/SKILL.md` |
+| figures4papers | paper-grade data plots | `figures4papers/scientific-figure-making/SKILL.md` |
+| paper-orchestra | paper draft pipeline (LaTeX) | `paper-orchestra/README.md` |
+| autoresearch | new experiments only, isolated GPU/branch | `autoresearch/program.md` |
+| ai-research-skills | ideation, writing, plotting, ARA audit/review | `ai-research-skills/README.md` |
+
+Stage mapping and invocation examples: [`docs/技能集成.md`](docs/技能集成.md). External skills do not override the red lines; their citations/figures/numbers must be verified against the paper/logs.
+
+## Distilled reproduction patterns
+
+Run the read-only audit on any repo:
+
+```bash
+python scripts/audit_repo.py <paper-repo> > auto_audit.md
+```
+
+It flags common issues such as Python-2 `.next()`, `torch.load` without `weights_only`, missing `torch.save`, hard-coded paths, data-reader clues, seed handling, and split logic. Full symptom/check/fix table: [`docs/高频复现模式.md`](docs/高频复现模式.md).
+
+Key patterns:
+
+- **Compatibility**: `.next()` and torch `weights_only` are common; prefer a runtime shim over editing source.
+- **Data**: verify `.mat` v5 vs v7.3, keys (`ori_data`/`map`), orientation, and per-class counts against the paper before training.
+- **Checkpoints**: many repos never call `torch.save`; add saving in a work copy and record the diff.
+- **Model selection**: distinguish target-best (transductive) from source-val `best.pkl`; report both and label a protocol diagnostic separately.
+- **Seeds**: report mean±std over at least 3 seeds; a single best run is not the mean.
+- **Class-level evidence**: aggregate OA can hide a collapsed class; always show per-class/confusion.
+- **Evidence**: every metric row in `05_metrics/metrics.csv` needs a source; run `check_evidence.py --strict`.
+
+## Output layout
 
 ```text
-repro/<paper-slug>/
+repro/<slug>/
   00_meta/meta.json
-  01_repo_audit/repo_audit.md
+  01_repo_audit/repo_audit.md, auto_audit.md
   02_env/env.md
   03_data/data.md
   04_logs/run_log.md, change_log.md
   05_metrics/metrics.csv
-  06_results/            # 结果图、分类图、checkpoint
+  06_results/            # figures, maps, checkpoints
   07_code_guide/code_guide.md
   08_review/review.md
   09_innovation/innovation.md
@@ -66,31 +110,38 @@ repro/<paper-slug>/
   12_ppt/ppt_outline.md
 ```
 
-## HTML 知识库
+Run `python scripts/check_evidence.py repro/<slug> --strict` before delivery.
 
-打开 `site/index.html` 即可（纯静态、无需服务器）。内容来自 `site/papers.json`：
+## HTML knowledge base
+
+Open [`site/index.html`](site/index.html) locally (no server needed). It contains paper cards with innovations, limitations, method, logic, connections, future directions, paper-vs-reproduction metrics, and result figures.
+
+Update:
 
 ```bash
 python scripts/build_site.py
+# or append an entry:
+python scripts/add_paper.py --entry <entry.json>
 ```
 
-每次复现后，按 `templates/site_entry.json` 追加一条 JSON，运行上面的命令即可更新；搜索框和标签筛选是前端完成的。
+Schema: `templates/site_entry.json`. **Paper numbers and reproduction numbers must stay separate; no unrun results.**
 
-## 配套文档
+## C1–C7 at a glance
 
-- `docs/技能使用手册.md`：7 个科研辅助技能的用途、触发话术、组合流水线；7/7 已下载。第 7 个是 `boomsystel-code/openclaw-workspace` 的 `skills/arxiv`（已复制到 `skills/arxiv`；注意拼写是 `boomsystel`，不是 `boomsystem`）。
-- `docs/论文图片理解.md`：课题组 5 张写作/实验讲座截图的理解与用法；其中 420 实际是实验设计清单，不是模块图。
-- `docs/技能说明.md`：C1–C7 的详细说明、触发方式、输出。
-- `docs/复现检查清单.md`：交付前逐项核对。
+| ID | Capability |
+|---|---|
+| C1 | Ask time budget → depth; audit env/data; baseline; test |
+| C2 | Paper introduction, module-to-code mapping, qualitative result figures |
+| C3 | Innovations, limitations, reviewer-style critique, idea generation (419/423/424) |
+| C4 | Static HTML knowledge site, appended/rebuild on every reproduction |
+| C5 | Hard-coded red lines (no core-code edits, evidence, no defensiveness) |
+| C6 | Classified artifact directories |
+| C7 | Ask whether to generate a group-meeting PPT |
 
-## 红线
+## Privacy / sanitization
 
-- 不改论文核心代码（模型/损失/训练/数据处理）；只允许换输入/超参数并记录。
-- 不做不可逆操作；先问再动。
-- 所有结论有日志/指标/图/命令依据；未运行就写“未运行”。
-- 不编造引用、指标、曲线；不把论文数值和复现数值混在一起。
-- 不防御、不甩锅；有问题直接说。
+This repository must not contain local absolute paths, usernames, lab names, server addresses, WeChat/screenshot filenames, API keys, or private dataset paths. Use `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>` placeholders. Case studies use public papers; paper figures are marked “论文原图，仅参考”.
 
-## 许可证
+## License
 
-本仓库的文档/模板/脚本采用 MIT。`docs/技能使用手册.md` 中提到的第三方技能各自许可证不同（Supervisor CC BY-NC-SA 4.0、figures4papers CC BY-NC 4.0、PaperBanana Apache-2.0、paper-orchestra Apache-2.0、AI-research-SKILLs MIT），使用前请逐项确认。
+MIT for this repo’s docs/templates/scripts. The seven external skills have their own licenses (e.g., Supervisor CC BY-NC-SA 4.0, figures4papers CC BY-NC 4.0, PaperBanana/paper-orchestra Apache-2.0); check before commercial use.
