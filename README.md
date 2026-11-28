@@ -123,8 +123,9 @@ Every metric/claim in `metrics.csv`/`evidence_map.csv` needs a source. Run:
 python scripts/freeze_criteria.py repro/<slug>      # pre-registration
 python scripts/check_contract.py repro/<slug>       # level-aware
 python scripts/check_evidence.py repro/<slug> --strict
-python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline
+python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline  # matched seeds only
 python scripts/trace_shapes.py --demo                # smoke the tracer
+python scripts/audit_repo.py <repo> --out 01_repo_audit/auto_audit.md  # UTF-8 on Windows
 ```
 
 

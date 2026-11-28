@@ -35,6 +35,30 @@ class TestScripts(unittest.TestCase):
             self.assertIn("95% CI", r.stdout)
             self.assertIn("p=", r.stdout)
 
+    def test_audit_out_is_utf8(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d) / "repo"
+            repo.mkdir()
+            (repo / "README.md").write_text("readme", encoding="utf-8")
+            (repo / "train.py").write_text("x = 1  # —\n", encoding="utf-8")
+            out = Path(d) / "audit.md"
+            r = run("audit_repo.py", repo, "--out", out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            text = out.read_text(encoding="utf-8")
+            self.assertIn("# Auto audit", text)
+            self.assertIn("—", text)
+
+    def test_stats_rejects_mismatched_seeds(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "seed_metrics.csv"
+            p.write_text("method,seed,metric,value\n"
+                         "A,0,OA,88.0\nA,1,OA,88.5\nA,2,OA,88.7\n"
+                         "B,0,OA,86.0\nB,1,OA,86.4\nB,3,OA,86.2\n", encoding="utf-8")
+            r = run("stats.py", p, "--compare", "A", "B")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("seed sets differ", r.stdout)
+            self.assertNotIn("p=", r.stdout)
+
     def test_evidence_prefix(self):
         with tempfile.TemporaryDirectory() as d:
             paper = Path(d)

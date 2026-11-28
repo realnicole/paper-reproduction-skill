@@ -156,7 +156,7 @@ Gate G0 → G1.
 1. Clone the repo (SSH fallback if HTTPS blocked); record URL/commit/license; hash core files.
 2. Run read-only audits:
    ```bash
-   python scripts/audit_repo.py <repo> > 01_repo_audit/auto_audit.md
+   python scripts/audit_repo.py <repo> --out 01_repo_audit/auto_audit.md
    python scripts/extract_contract.py <repo> --out 00_meta/contract.draft.json
    ```
 3. Build the code map (see `docs/专家级代码思考.md`):
@@ -229,6 +229,7 @@ Before attribution, write multi-seed rows to `05_metrics/seed_metrics.csv` and r
 
 ```bash
 python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline --out 05_metrics/stats.md
+# paired tests require identical seed sets; use --allow-partial-pairs only for a pre-specified subset
 ```
 
 1. Attribution tree (`templates/difference_attribution.md`):
@@ -299,7 +300,7 @@ Full mapping, reject conditions, and provenance: `docs/融合映射.md`. Every o
 `scripts/freeze_criteria.py`, `scripts/stats.py`, `scripts/trace_shapes.py` are part of the executable layer; templates alone are not enough.
 
 - `templates/`: `repro_plan.md`, `input_intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_criteria.md`, `repro_contract.json`, `baseline_alignment.md`, `metric_audit.md`, `data_leakage.md`, `code_paper_reconciliation.md`, `tensor_trace.md`, `training_dynamics.md`, `run_manifest.json`, `evidence_map.csv`, `difference_attribution.md`, `critical_review.md`, `repro_scorecard.md`, `results_report.md`, `code_guide.md`, `review.md`, `innovation.md`, `figure_plan.md`, `qualitative_rubric.md`, `site_entry.json`, `ppt_outline.md`, `run_log.md`, `change_log.md`.
-- `scripts/`: `init_repro.py`, `audit_repo.py`, `extract_contract.py`, `check_contract.py`, `check_evidence.py`, `build_site.py`, `add_paper.py`, `setup_skills.py`.
+- `scripts/`: `init_repro.py`, `audit_repo.py`, `extract_contract.py`, `check_contract.py`, `check_evidence.py`, `stats.py`, `trace_shapes.py`, `freeze_criteria.py`, `build_site.py`, `add_paper.py`, `setup_skills.py`.
 
 ## 16. Stop/ask rules
 

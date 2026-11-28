@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 — real-paper pilot fixes (LDGnet/SDEnet)
+
+- `stats.py`: paired comparison now refuses different seed sets by default (previously it silently used the intersection); `--allow-partial-pairs` is explicit. Added a regression test.
+- `audit_repo.py`: added `--out` with UTF-8 writing; Windows `>` redirection corrupts the em dash and Chinese output.
+- Pilot on two real papers exposed: LDGnet target-label checkpoint selection (transductive), SDEnet source-val vs target-best gap, SDEnet generator `.eval()` crash, and retrospective-freeze governance limits. These are documented in the private pilot report, not published as paper results.
+- Tests: 8 passed.
+
 ## 2.1.0 — review fixes (P0/P1)
 
 - `check_contract.py`: seed requirements tied to target level (L0/L1 allow 1; L2+ require 3); verifies frozen `success_criteria` hash.

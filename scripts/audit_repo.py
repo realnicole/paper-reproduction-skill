@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
 SKIP_DIRS = {".git", "venv", ".venv", "node_modules", "__pycache__", "site-packages", "datasets", "data", "results", "runs", ".idea", ".vscode"}
@@ -26,10 +27,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Read-only audit of a paper repository.")
     ap.add_argument("repo", help="path to the cloned paper repository")
     ap.add_argument("--json", action="store_true", help="emit JSON instead of markdown")
+    ap.add_argument("--out", default="", help="write the report to this file as UTF-8 (recommended on Windows)")
     args = ap.parse_args()
     repo = Path(args.repo).resolve()
     if not repo.exists():
         raise SystemExit(f"repo not found: {repo}")
+    if args.out:
+        # Windows console redirection uses a legacy code page; write UTF-8 explicitly.
+        sys.stdout = open(args.out, "w", encoding="utf-8")
 
     findings = []
     stats = {"py": 0, "torch_load": 0, "torch_save": 0, "next": 0, "files": 0}

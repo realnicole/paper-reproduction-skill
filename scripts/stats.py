@@ -46,6 +46,8 @@ def main() -> int:
     ap.add_argument("csv")
     ap.add_argument("--metric", default="", help="restrict to one metric")
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"), default=None)
+    ap.add_argument("--allow-partial-pairs", action="store_true",
+                    help="allow a paired test on the seed intersection when A and B have different seed sets")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
@@ -71,7 +73,15 @@ def main() -> int:
         for metric in metrics:
             da = dict(groups.get((a, metric), []))
             db = dict(groups.get((b, metric), []))
-            seeds = sorted(set(da) & set(db))
+            sa, sb = set(da), set(db)
+            if sa != sb and not args.allow_partial_pairs:
+                lines.append(
+                    f"- {metric}: seed sets differ (A={sorted(sa)}, B={sorted(sb)}); "
+                    "paired test skipped. A paired test is only valid on matched seeds. "
+                    "Use --allow-partial-pairs only if the intersection is a pre-specified paired subset."
+                )
+                continue
+            seeds = sorted(sa & sb)
             if len(seeds) < 2:
                 lines.append(f"- {metric}: not enough paired seeds ({len(seeds)})")
                 continue
