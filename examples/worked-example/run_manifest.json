@@ -1,0 +1,24 @@
+{
+  "run_id": "toynet-seed0",
+  "stage": "baseline",
+  "command": "python train.py --seed 0",
+  "config": "configs/toy.yaml",
+  "config_hash": "synthetic",
+  "repo_commit": "synthetic",
+  "seed": 0,
+  "environment": {
+    "gpu": "synthetic",
+    "cuda": "synthetic",
+    "torch": "synthetic",
+    "python": "synthetic"
+  },
+  "start": "synthetic",
+  "end": "synthetic",
+  "runtime_sec": 0,
+  "peak_memory_mb": 0,
+  "log": "logs/toy-seed0.log",
+  "metrics": "05_metrics/metrics.csv",
+  "figures": [],
+  "checkpoint": "",
+  "notes": "SYNTHETIC example; not a real run"
+}

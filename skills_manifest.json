@@ -7,16 +7,37 @@
       "name": "Supervisor-Skills",
       "repo": "https://github.com/HKUSTDial/Supervisor-Skills",
       "subdir": null,
-      "stages": ["literature", "idea", "plan", "writing", "review", "figures"],
+      "stages": [
+        "literature",
+        "idea",
+        "plan",
+        "writing",
+        "review",
+        "figures"
+      ],
       "entry": "skills/README.md",
-      "notes": "12 sub-skills: deep-research, idea-evaluator, tech-paper-template, intro-drafter, paper-writer, paper-polish, pre-submission-reviewer, figure-designer, drawio-reconstruction, rebuttal-guidance, benchmark-paper-template, vibe-research-workflow."
+      "notes": "12 sub-skills: deep-research, idea-evaluator, tech-paper-template, intro-drafter, paper-writer, paper-polish, pre-submission-reviewer, figure-designer, drawio-reconstruction, rebuttal-guidance, benchmark-paper-template, vibe-research-workflow.",
+      "subskills": [
+        "skills/deep-research/SKILL.md",
+        "skills/idea-evaluator/SKILL.md",
+        "skills/tech-paper-template/SKILL.md",
+        "skills/intro-drafter/SKILL.md",
+        "skills/paper-writer/SKILL.md",
+        "skills/paper-polish/SKILL.md",
+        "skills/pre-submission-reviewer/SKILL.md",
+        "skills/figure-designer/SKILL.md",
+        "skills/benchmark-paper-template/SKILL.md",
+        "skills/vibe-research-workflow/SKILL.md"
+      ]
     },
     {
       "id": "arxiv",
       "name": "arxiv",
       "repo": "https://github.com/boomsystel-code/openclaw-workspace",
       "subdir": "skills/arxiv",
-      "stages": ["literature"],
+      "stages": [
+        "literature"
+      ],
       "entry": "SKILL.md",
       "notes": "arXiv search/get/download/recent; requires arxiv>=2.0.0; optional pymongo. Note the owner spelling: boomsystel-code."
     },
@@ -25,7 +46,9 @@
       "name": "PaperBanana",
       "repo": "https://github.com/dwzhu-pku/PaperBanana",
       "subdir": null,
-      "stages": ["diagram"],
+      "stages": [
+        "diagram"
+      ],
       "entry": "skill/SKILL.md",
       "notes": "Method/framework diagrams from text+caption; image-generation API key required; PNG output, not vector."
     },
@@ -34,7 +57,9 @@
       "name": "figures4papers",
       "repo": "https://github.com/ChenLiu-1996/figures4papers",
       "subdir": null,
-      "stages": ["plots"],
+      "stages": [
+        "plots"
+      ],
       "entry": "scientific-figure-making/SKILL.md",
       "notes": "Paper-grade matplotlib data figures: bars, lines, heatmaps, multi-panel; no unified CLI."
     },
@@ -43,7 +68,9 @@
       "name": "paper-orchestra",
       "repo": "https://github.com/google-research/paper-orchestra",
       "subdir": null,
-      "stages": ["writing"],
+      "stages": [
+        "writing"
+      ],
       "entry": "README.md",
       "notes": "Idea + experimental log -> LaTeX paper pipeline; Gemini/OpenAI/LaTeX dependencies; verify citations and numbers."
     },
@@ -52,7 +79,9 @@
       "name": "autoresearch",
       "repo": "https://github.com/karpathy/autoresearch",
       "subdir": null,
-      "stages": ["new-experiments"],
+      "stages": [
+        "new-experiments"
+      ],
       "entry": "program.md",
       "notes": "Single-GPU small-GPT autonomous experiment loop. NOT for paper reproduction; must run in an isolated branch/container with guardrails."
     },
@@ -61,9 +90,24 @@
       "name": "AI-research-SKILLs",
       "repo": "https://github.com/Orchestra-Research/AI-research-SKILLs",
       "subdir": null,
-      "stages": ["ideation", "writing", "plots", "review", "audit"],
+      "stages": [
+        "ideation",
+        "writing",
+        "plots",
+        "review",
+        "audit"
+      ],
       "entry": "README.md",
-      "notes": "98 SKILL.md knowledge skills; key: autoresearch, ml-paper-writing, academic-plotting, ARA compiler/research-manager/rigor-reviewer, research ideation."
+      "notes": "98 SKILL.md knowledge skills; key: autoresearch, ml-paper-writing, academic-plotting, ARA compiler/research-manager/rigor-reviewer, research ideation.",
+      "subskills": [
+        "0-autoresearch-skill/SKILL.md",
+        "20-ml-paper-writing/ml-paper-writing/SKILL.md",
+        "20-ml-paper-writing/academic-plotting/SKILL.md",
+        "21-research-ideation/brainstorming-research-ideas/SKILL.md",
+        "22-agent-native-research-artifact/compiler/SKILL.md",
+        "22-agent-native-research-artifact/research-manager/SKILL.md",
+        "22-agent-native-research-artifact/rigor-reviewer/SKILL.md"
+      ]
     }
   ]
 }

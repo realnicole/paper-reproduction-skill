@@ -1,5 +1,10 @@
 ---
 name: paper-reproduction
+license: MIT
+metadata:
+  version: "2.1.0"
+  inputs: [paper, repo, arXiv, PDF, time, GPU, data, weights, persona]
+  outputs: [claim map, contract, logs, metrics, scorecard, report, code guide, site entry]
 description: Expert-level reproduction of deep learning papers from a GitHub/arXiv/PDF link. Use when the user asks to reproduce, audit, or review a paper's code and claims. It asks for time/GPU/data/persona first, builds a claim map and pre-registered success criteria, audits the repo without modifying core code, aligns data/metrics/protocol/baselines, runs multi-seed evidence, attributes differences with a factor tree, produces a claim-level scorecard/report/code guide, updates a static knowledge site, and asks about a group-meeting deck. It integrates seven external research skills with explicit handoffs and provenance.
 ---
 
@@ -14,6 +19,12 @@ Read first (the depth behind this file):
 - `docs/融合映射.md` — seven-skill handoffs, verification, provenance.
 - `docs/高频复现模式.md` — distilled symptoms/checks/fixes.
 - `docs/诊断报告.md` — why the previous version was shallow (for maintainers).
+
+## Language policy
+
+- `SKILL.md`, `README.md`, templates, scripts: English for portability.
+- Detailed methodology/code docs: Chinese (the working language).
+- Reports/outputs follow the user's language.
 
 ## 0. Who this is for, and what it is not
 
@@ -95,6 +106,8 @@ If a gate fails, write a **partial report**; do not upgrade the level.
 
 ## 4. Phase 0 — Contract and claim map
 
+> **Freeze the criteria.** After filling `00_meta/success_criteria.md`, run `python scripts/freeze_criteria.py repro/<slug>`. The contract stores a hash; later changes require `--amend --reason`. A pre-registration without a freeze is only a slogan.
+
 Outputs: `00_meta/intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_criteria.md`, `repro_contract.json`.
 
 1. Read abstract/intro/conclusion/tables; extract claims:
@@ -107,19 +120,19 @@ Outputs: `00_meta/intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_
 4. Fill `repro_contract.json` (see `templates/repro_contract.json`):
    paper/repo/commit/license; env; data/hash/split; seeds; commands; metrics; model selection; expected/tolerance; evidence.
 5. Use the seven skills here:
-   - `arxiv` + `supervisor/deep-research`: literature/context (`related_work.md`, provenance tags).
-   - `supervisor/tech-paper-template` + `supervisor/idea-evaluator`: claim/experiment pre-mortem.
+   - `arxiv` + `supervisor/skills/deep-research/SKILL.md`: literature/context (`related_work.md`, provenance tags).
+   - `supervisor/skills/tech-paper-template/SKILL.md` + `supervisor/skills/idea-evaluator/SKILL.md`: claim/experiment pre-mortem.
    - `ai-research-skills/21-research-ideation`: only if the user asks for new ideas, not as evidence.
 
 Gate G0: every C0 has an operational experiment, metric, tolerance, and code location (or "not implemented").
 
 ## 5. Phase 1 — Literature positioning (optional, evidence-aware)
 
-Use `arxiv` search/get and `supervisor/deep-research`:
+Use `arxiv` search/get and `supervisor/skills/deep-research/SKILL.md`:
 
 - establish task/benchmark/related work; verify arXiv version and paper tables;
 - record citations with DOI/arXiv ID; never invent BibTeX;
-- output `related_work.md` with `source_skill: arxiv; supervisor/deep-research`.
+- output `related_work.md` with `source_skill: arxiv; supervisor/skills/deep-research/SKILL.md`.
 
 Do not let literature skills replace experiments; abstracts are not full-text evidence.
 
@@ -134,7 +147,7 @@ Do not let literature skills replace experiments; abstracts are not full-text ev
 3. Baseline plan: proposed + 1–2 key baselines under the same data/split/eval/budget; if impossible, state it.
 4. Statistics: 3–5 seeds; mean±std/CI; paired tests/effect size; variance decomposition (seed vs split).
 5. Use 420 checklist (setup/parameter/quantitative/qualitative/ablation/auxiliary/complexity/time); mark must/optional/not-run.
-6. Use `supervisor/idea-evaluator` to pre-mortem the plan; it may suggest cuts, not change the paper.
+6. Use `supervisor/skills/idea-evaluator/SKILL.md` to pre-mortem the plan; it may suggest cuts, not change the paper.
 
 Gate G0 → G1.
 
@@ -156,7 +169,15 @@ Gate G0 → G1.
 7. Engineering: AMP/TF32/distributed/accumulation/numerics; note what changes numbers.
 8. If a code bug is certain: report file:line + error; propose runtime shim or minimal work copy; ask before editing; record diff.
 
-Use `ai-research-skills/22.../compiler` to create an auditable `ara/` artifact if the user wants provenance; it does not execute code.
+Use `ai-research-skills/22-agent-native-research-artifact/compiler/SKILL.md` to create an auditable `ara/` artifact if the user wants provenance; it does not execute code.
+
+Shape/gradient self-check:
+
+```bash
+python scripts/trace_shapes.py --module <model.py> --factory build_model --factory-args '{"num_classes": 7}' --shape 1,102,13,13 --grad --out 01_repo_audit/tensor_trace.generated.md
+```
+
+This imports/runs the user's model; use a disposable/work tree and do not edit the paper's core code.
 
 Gate G1: data/metric/protocol alignment plan, code map, reconciliation table, smoke test.
 
@@ -204,6 +225,12 @@ Gate G3: C0/C1 evidence + controls + same-protocol baseline (or explicit limitat
 
 ## 11. Phase 7 — Difference attribution and critical review
 
+Before attribution, write multi-seed rows to `05_metrics/seed_metrics.csv` and run:
+
+```bash
+python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline --out 05_metrics/stats.md
+```
+
 1. Attribution tree (`templates/difference_attribution.md`):
    metric → data → protocol → implementation → hyperparameters → environment → paper ambiguity.
    For each branch: symptom, diagnostic experiment, evidence, supported/refuted/unknown, confidence.
@@ -212,8 +239,8 @@ Gate G3: C0/C1 evidence + controls + same-protocol baseline (or explicit limitat
    leakage, unfair baselines, test-time tuning, transductive selection, cherry-picked seeds, missing ablations, statistical significance, compute fairness, hidden assumptions, generalization, ethics.
 4. Falsification: what result would change the claim; what is the weakest link; what remains unknown.
 5. Use:
-   - `supervisor/pre-submission-reviewer` for reviewer-style CRITICAL/MAJOR/MINOR;
-   - `ai-research-skills/22.../rigor-reviewer` for claim-evidence consistency;
+   - `supervisor/skills/pre-submission-reviewer/SKILL.md` for reviewer-style CRITICAL/MAJOR/MINOR;
+   - `ai-research-skills/22-agent-native-research-artifact/rigor-reviewer/SKILL.md` for claim-evidence consistency;
    - do not treat either as real peer review.
 
 Gate G4.
@@ -238,11 +265,11 @@ Output quality rules:
 
 ## 13. Phase 9 — Clean-room, archive, scorecard
 
-1. Clean-room rerun: new env/another machine using contract + lockfile + data hash; at least smoke + one seed.
+1. Clean-room rerun: new env/another machine using contract + lockfile + data hash; at least smoke + one seed. **Acceptance:** same contract/data hash/lockfile; smoke passes; main metric within pre-registered tolerance; else write "clean-room not verified".
 2. Archive: logs, contract, manifest, metrics, figures, checkpoints (if allowed), diff, environment lock.
 3. Scorecard: L0–L4, gate pass/fail, metric/claim status, confidence, what was not done.
 4. If the claim is refuted/partial: write a negative/partial report; do not hide it.
-5. Update the site with `repro_level`, claims, scorecard, limitations; keep paper vs ours separate.
+5. Update the site with `repro_level`, claims, scorecard, limitations; keep paper vs ours separate. The public site starts **empty**; do not commit unpublished reproduction conclusions or figures. Add entries only after sanitization/review.
 6. Ask about PPT; if yes, generate from real figures only.
 
 ## 14. Seven-skill pipeline (handoff + provenance)
@@ -256,18 +283,20 @@ python scripts/setup_skills.py --dest ./skills
 
 | Stage | Skill | Handoff | Verification |
 |---|---|---|---|
-| Literature | `arxiv` + `supervisor/deep-research` | `related_work.md` with IDs/versions | citations verified; abstract ≠ full text |
-| Claim/design | `supervisor/tech-paper-template` + `idea-evaluator` | `claim_map.md`, pre-mortem | C0 has experiment/metric/tolerance |
-| Code audit | `ai-research-skills/22.../compiler` | `ara/`/code map | no execution; internal consistency only |
+| Literature | `arxiv` + `supervisor/skills/deep-research/SKILL.md` | `related_work.md` with IDs/versions | citations verified; abstract ≠ full text |
+| Claim/design | `supervisor/skills/tech-paper-template/SKILL.md` + `idea-evaluator` | `claim_map.md`, pre-mortem | C0 has experiment/metric/tolerance |
+| Code audit | `ai-research-skills/22-agent-native-research-artifact/compiler/SKILL.md` | `ara/`/code map | no execution; internal consistency only |
 | Plots | `figures4papers` + `ai-research-skills/academic-plotting` | plot scripts/PNG/PDF | numbers from metrics/logs |
-| Diagrams | `paperbanana` + `supervisor/figure-designer` | PNG drafts | labels/arrows human-checked; binary only |
-| Writing | `supervisor/paper-writer` + `paper-orchestra` | report/LaTeX | citations/numbers verified; no fabricated BibTeX |
-| Review | `supervisor/pre-submission-reviewer` + `ai-research-skills/22.../rigor-reviewer` | CRITICAL/MAJOR/MINOR; six-dim audit | simulated review only |
+| Diagrams | `paperbanana` + `supervisor/skills/figure-designer/SKILL.md` | PNG drafts | labels/arrows human-checked; binary only |
+| Writing | `supervisor/skills/paper-writer/SKILL.md` + `paper-orchestra` | report/LaTeX | citations/numbers verified; no fabricated BibTeX |
+| Review | `supervisor/skills/pre-submission-reviewer/SKILL.md` + `ai-research-skills/22-agent-native-research-artifact/rigor-reviewer/SKILL.md` | CRITICAL/MAJOR/MINOR; six-dim audit | simulated review only |
 | New experiments | `autoresearch` | `results.tsv` | isolated branch/container/GPU; never in paper repo; not reproduction |
 
 Full mapping, reject conditions, and provenance: `docs/融合映射.md`. Every output/template should carry `source_skill` for fused capabilities.
 
 ## 15. Templates and scripts
+
+`scripts/freeze_criteria.py`, `scripts/stats.py`, `scripts/trace_shapes.py` are part of the executable layer; templates alone are not enough.
 
 - `templates/`: `repro_plan.md`, `input_intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_criteria.md`, `repro_contract.json`, `baseline_alignment.md`, `metric_audit.md`, `data_leakage.md`, `code_paper_reconciliation.md`, `tensor_trace.md`, `training_dynamics.md`, `run_manifest.json`, `evidence_map.csv`, `difference_attribution.md`, `critical_review.md`, `repro_scorecard.md`, `results_report.md`, `code_guide.md`, `review.md`, `innovation.md`, `figure_plan.md`, `qualitative_rubric.md`, `site_entry.json`, `ppt_outline.md`, `run_log.md`, `change_log.md`.
 - `scripts/`: `init_repro.py`, `audit_repo.py`, `extract_contract.py`, `check_contract.py`, `check_evidence.py`, `build_site.py`, `add_paper.py`, `setup_skills.py`.

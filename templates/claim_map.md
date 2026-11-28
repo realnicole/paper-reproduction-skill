@@ -1,6 +1,6 @@
 # Claim map
 
-> Source: `supervisor/tech-paper-template` + this skill. Fill before running.
+> Source: `supervisor/skills/tech-paper-template/SKILL.md` + this skill. Fill before running.
 
 | id | type | claim (one sentence) | paper evidence (table/figure/section) | operational experiment | metric + tolerance | code location | status | confidence | falsifier |
 |---|---|---|---|---|---|---|---|---|---|

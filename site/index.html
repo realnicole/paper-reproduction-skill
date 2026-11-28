@@ -38,50 +38,7 @@
     footer{color:var(--muted);font-size:13px;padding:30px 0 50px}
     code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
     @media(max-width:760px){.two-col{grid-template-columns:1fr}.hero h1{font-size:26px}}
-    </style></head><body><header class='hero'><div class='wrap'><h1>论文复现知识库</h1><p>从论文到可验证结果：创新点、局限、实验方法、研究逻辑、论文之间的联系与可发展方向。论文数值与复现数值分开标注；复现数值来自日志/指标文件，不编造。</p><div class='stat'><div><b>2</b>已复现论文</div><div><b>Pavia</b>当前数据集</div><div><b>3</b>种子（基线）</div><div><b>2026-11-28</b>更新日期</div></div></div></header><main class='wrap'><div class='toolbar'><input id='q' placeholder='搜索论文、方法、创新点…（如 brick、对比学习、SDEnet）'><span>显示 <b id='count'>2</b> / 2</span></div>
-    <article class="card" data-search="language-aware domain generalization network for cross-scene hyperspectral image classification 跨场景高光谱分类：paviau → paviac，7 类（39,332 / 39,355 标注像素） 图像 3d resnet + 3 层 clip 文本 transformer；粗/细粒度文本；图像—文本对比对齐；分类损失 + λ[(1-α)粗对齐 + α细对齐] ieee tgrs pavia 完成（3 种子）；houston 队列中 把语言（类名 + 粗/细粒度描述）作为跨域共享语义，而不是只做图像对齐 图像—文本双流 + 监督对比式对齐；文本编码器用 clip vit-b/32 初始化（3 层、33m） 粗粒度模板与细粒度描述分别对齐，α 控制两者贡献 只训练源域，目标域训练时不可见">
-      <div class="card-head">
-        <h2>Language-aware Domain Generalization Network for Cross-Scene Hyperspectral Image Classification</h2>
-        <div class="meta">IEEE TGRS 2023 · <span class="badge">Pavia 完成（3 种子）；Houston 队列中</span></div>
-      </div>
-      <p class="task"><b>任务：</b>跨场景高光谱分类：PaviaU → PaviaC，7 类（39,332 / 39,355 标注像素）</p>
-      <p><b>方法：</b>图像 3D ResNet + 3 层 CLIP 文本 Transformer；粗/细粒度文本；图像—文本对比对齐；分类损失 + λ[(1-α)粗对齐 + α细对齐]</p>
-      <p class="muted"><b>数据：</b>PaviaU → PaviaC（论文 Table III 完全匹配）；Houston13 → Houston18（数据已就绪，排队）</p>
-      <h3>指标：论文 vs 复现</h3>
-      <table class='metrics'><thead><tr><th>指标</th><th>论文</th><th>复现</th><th>说明</th></tr></thead><tbody><tr><td><b>OA</b></td><td>84.83</td><td class='repro'>80.70±0.85（3 种子）</td><td>单次最高 81.67%；λ=1.0 80.62 vs 79.66</td></tr><tr><td><b>AA</b></td><td>83.66*</td><td class='repro'>78.65±0.56</td><td>*论文由每类精度平均</td></tr><tr><td><b>Kappa</b></td><td>81.73</td><td class='repro'>76.77±0.95</td><td></td></tr></tbody></table>
-      <div class="two-col">
-        <section><h3>创新点</h3><ul><li>把语言（类名 + 粗/细粒度描述）作为跨域共享语义，而不是只做图像对齐</li><li>图像—文本双流 + 监督对比式对齐；文本编码器用 CLIP ViT-B/32 初始化（3 层、33M）</li><li>粗粒度模板与细粒度描述分别对齐，α 控制两者贡献</li><li>只训练源域，目标域训练时不可见</li></ul></section>
-        <section><h3>不足/局限</h3><ul><li>目标域 OA 选最佳 epoch（转导式），真实部署拿不到目标标签</li><li>文本描述是手工模板，brick 类复现仅 54.0% vs 论文 80.5%</li><li>3 层文本编码器容量有限；每个 epoch 重建 Adam，目标 OA 波动大</li><li>公开代码不保存模型，必须加 work-copy 保存才能出分类图</li><li>单数据集/种子方差：3 种子 OA 80.70±0.85，论文没有标准差</li></ul></section>
-      </div>
-      <section><h3>研究逻辑</h3><ul><li>源域有标签、目标域无标签 → 域泛化</li><li>语言先验跨场景共享 → 图像—文本语义空间</li><li>语义对齐 → 分类头在源域训练 → 目标域直接测</li></ul></section>
-      <section><h3>与其他论文的联系</h3><ul><li>与 SDEnet 同为单源域 DG；LDGnet 用文本，SDEnet 用生成式域扩展</li><li>两篇错误互补：道路/建筑边缘与 brick 是共同难点</li><li>与 CLIP/零样本迁移、提示学习相关</li></ul></section>
-      <section><h3>该领域可进一步发展的方向</h3><ul><li>prompt ensemble / 自动文本描述，针对 brick 类补描述</li><li>源域验证 + 目标域无标签置信度的模型选择，替代转导式选最佳</li><li>补 Houston/GID、多数据集与多种子</li><li>对 brick 做类不平衡/形态学增强专项</li></ul></section>
-      <h3>复现结果图</h3>
-      <div class='figures'><figure><img src='figures/08_两种方法_定性对比.png' alt='PaviaC 定性对比（GT / LDGnet / SDEnet）' loading='lazy'><figcaption>PaviaC 定性对比（GT / LDGnet / SDEnet）</figcaption></figure><figure><img src='figures/10_定量指标对比.png' alt='论文 vs 复现 OA/AA/Kappa' loading='lazy'><figcaption>论文 vs 复现 OA/AA/Kappa</figcaption></figure><figure><img src='figures/14_λ对比图.png' alt='λ 敏感性：论文 Table IX vs 复现' loading='lazy'><figcaption>λ 敏感性：论文 Table IX vs 复现</figcaption></figure><figure><img src='figures/15_多种子方差.png' alt='LDGnet 3 种子稳定性' loading='lazy'><figcaption>LDGnet 3 种子稳定性</figcaption></figure></div>
-    </article>
-    
-
-    <article class="card" data-search="single-source domain expansion network for cross-scene hyperspectral image classification 跨场景高光谱分类：paviau → paviac，7 类（39,332 / 39,355 标注像素） 生成器做单源域扩展（语义/形态编码器 + 空间/光谱随机化 + adain）；判别器分类 + 投影；supcon + 对抗训练 ieee tip pavia 完成（3 种子 + 目标域最佳诊断）；houston 队列中 单源域扩展：用生成器造 ed，而不是只用源域样本 语义编码器 + 形态编码器；空间/光谱随机化 + adain 生成变化 判别器同时分类 + 监督对比；生成器用对抗对比推动扩展 形态学知识作为隐式域不变信息">
-      <div class="card-head">
-        <h2>Single-source Domain Expansion Network for Cross-Scene Hyperspectral Image Classification</h2>
-        <div class="meta">IEEE TIP 2023 · <span class="badge">Pavia 完成（3 种子 + 目标域最佳诊断）；Houston 队列中</span></div>
-      </div>
-      <p class="task"><b>任务：</b>跨场景高光谱分类：PaviaU → PaviaC，7 类（39,332 / 39,355 标注像素）</p>
-      <p><b>方法：</b>生成器做单源域扩展（语义/形态编码器 + 空间/光谱随机化 + AdaIN）；判别器分类 + 投影；SupCon + 对抗训练</p>
-      <p class="muted"><b>数据：</b>PaviaU → PaviaC（论文 Table III 完全匹配）；Houston13 → Houston18（数据已就绪，排队）</p>
-      <h3>指标：论文 vs 复现</h3>
-      <table class='metrics'><thead><tr><th>指标</th><th>论文</th><th>复现</th><th>说明</th></tr></thead><tbody><tr><td><b>OA</b></td><td>81.94±1.55</td><td class='repro'>75.28±2.70（最终）/ 77.86±1.51（目标域最佳）</td><td>λ=1.0 最终 79.56 / 最佳 79.63 vs 80.57</td></tr><tr><td><b>AA</b></td><td>80.73*</td><td class='repro'>73.46±1.66（最终）/ 76.31±1.15（最佳）</td><td>*论文由每类精度平均</td></tr><tr><td><b>Kappa</b></td><td>78.33±2.47</td><td class='repro'>70.42±3.05（最终）/ 73.45±1.73（最佳）</td><td></td></tr></tbody></table>
-      <div class="two-col">
-        <section><h3>创新点</h3><ul><li>单源域扩展：用生成器造 ED，而不是只用源域样本</li><li>语义编码器 + 形态编码器；空间/光谱随机化 + AdaIN 生成变化</li><li>判别器同时分类 + 监督对比；生成器用对抗对比推动扩展</li><li>形态学知识作为隐式域不变信息</li></ul></section>
-        <section><h3>不足/局限</h3><ul><li>按源域验证选 best.pkl：最终 76.71%，目标域训练中最好 79.60%，被覆盖</li><li>GAN 训练不稳定；λ/学习率敏感；源域验证 98% 但目标域 76–80%</li><li>brick 类两版都弱（最终 37.7%，最佳 49.2% vs 论文 72.8%）</li><li>论文 λ=0.1 &gt; λ=1.0 的排序未稳定复现（我们的 λ=1.0 最终反而更高）</li><li>x2_tgt 计算了未使用；无目标域 checkpoint 保存</li></ul></section>
-      </div>
-      <section><h3>研究逻辑</h3><ul><li>目标域不可用于训练 → 在源域内部扩展</li><li>生成器制造空间/光谱/形态变化 → 判别器学类间不变表示</li><li>源域验证选模型 → 目标域直接测</li></ul></section>
-      <section><h3>与其他论文的联系</h3><ul><li>与 LDGnet 同为单源域 DG；互补：文本先验 vs 生成式扩展</li><li>两篇共同短板 brick；错误互补</li><li>与域随机化、AdaIN、SupCon、GAN 域泛化相关</li></ul></section>
-      <section><h3>该领域可进一步发展的方向</h3><ul><li>源域验证 + 目标域无标签置信度/熵的联合模型选择</li><li>保存目标域最佳 checkpoint，作为协议诊断而非基线</li><li>补多数据集/多种子；对 brick 做专项增强</li><li>稳定 GAN：EMA、正则、早停；利用未使用的 x2_tgt</li></ul></section>
-      <h3>复现结果图</h3>
-      <div class='figures'><figure><img src='figures/08_两种方法_定性对比.png' alt='PaviaC 定性对比（GT / LDGnet / SDEnet）' loading='lazy'><figcaption>PaviaC 定性对比（GT / LDGnet / SDEnet）</figcaption></figure><figure><img src='figures/06_SDEnet_混淆矩阵与每类精度.png' alt='SDEnet 混淆矩阵与每类精度' loading='lazy'><figcaption>SDEnet 混淆矩阵与每类精度</figcaption></figure><figure><img src='figures/13_SDEnet_分类图_目标域最佳.png' alt='目标域最佳 checkpoint 诊断' loading='lazy'><figcaption>目标域最佳 checkpoint 诊断</figcaption></figure><figure><img src='figures/10_定量指标对比.png' alt='论文 vs 复现 OA/AA/Kappa' loading='lazy'><figcaption>论文 vs 复现 OA/AA/Kappa</figcaption></figure></div>
-    </article>
-    
+    </style></head><body><header class='hero'><div class='wrap'><h1>论文复现知识库</h1><p>从论文到可验证结果：创新点、局限、实验方法、研究逻辑、论文之间的联系与可发展方向。论文数值与复现数值分开标注；复现数值来自日志/指标文件，不编造。</p><div class='stat'><div><b>0</b>已复现论文</div><div><b>—</b>数据集</div><div><b>—</b>种子（最多）</div><div><b>2026-11-28</b>更新日期</div></div></div></header><main class='wrap'><div class='toolbar'><input id='q' placeholder='搜索论文、方法、创新点…（如 brick、对比学习、SDEnet）'><span>显示 <b id='count'>0</b> / 0</span></div><div class='method'><h2>暂无论文</h2><p class='muted'>默认不包含任何案例，避免把未发表复现结论带进公开仓库。按 <code>site/README.md</code> 添加；格式示例见 <code>examples/worked-example/site_entry.json</code>。</p></div>
     <section class="method">
       <h2>科研方法（来自论文写作/实验设计讲座资料 419–424）</h2>
       <p class="muted">这些是论文写作/实验设计讲座的结论，不是某篇论文的实验数据；复现报告引用时要标明“参考论文写作/实验设计讲座建议”。</p>

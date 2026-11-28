@@ -1,4 +1,6 @@
 {
+  "target_level": "L2",
+  "success_criteria_hash": "",
   "paper": {"title": "", "venue": "", "url": "", "version": ""},
   "repo": {"url": "", "commit": "", "license": ""},
   "environment": {"os": "", "gpu": "", "driver": "", "cuda": "", "python": "", "torch": "", "lockfile": ""},

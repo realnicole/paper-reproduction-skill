@@ -20,6 +20,7 @@ DIRS = [
 
 MAP = {
     "00_meta/input_intake.md": "input_intake.md",
+    "00_meta/success_criteria.md": "success_criteria.md",
     "00_meta/repro_contract.json": "repro_contract.json",
     "01_repo_audit/repo_audit.md": "repo_audit.md",
     "01_repo_audit/claim_map.md": "claim_map.md",
@@ -37,6 +38,7 @@ MAP = {
     "05_metrics/metrics.csv": "metrics_table.csv",
     "05_metrics/experiment_matrix.csv": "experiment_matrix.csv",
     "05_metrics/evidence_map.csv": "evidence_map.csv",
+    "05_metrics/seed_metrics.csv": "seed_metrics.csv",
     "06_results/figure_plan.md": "figure_plan.md",
     "06_results/qualitative_rubric.md": "qualitative_rubric.md",
     "07_code_guide/code_guide.md": "code_guide.md",
@@ -63,7 +65,7 @@ def main() -> int:
     ap.add_argument("--persona", default="", help="learner/researcher/reviewer/engineer")
     ap.add_argument("--time-budget", default="")
     ap.add_argument("--gpu", default="")
-    ap.add_argument("--target-level", default="L0-L4")
+    ap.add_argument("--target-level", default="L2")
     ap.add_argument("--out", default=str(ROOT / "repro"))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()

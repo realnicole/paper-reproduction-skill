@@ -24,3 +24,7 @@
 
 ## What would make us stop / downgrade
 - ...
+
+## Freeze
+- Fill this file, then run: `python scripts/freeze_criteria.py repro/<slug>`
+- The hash is stored in repro_contract.json; later changes require `--amend --reason`.

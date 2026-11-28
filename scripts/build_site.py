@@ -90,6 +90,24 @@ def main() -> int:
     cards = "\n".join(card(p) for p in papers)
     n = len(papers)
     generated = dt.date.today().isoformat()
+    def _list(x):
+        if isinstance(x, list):
+            return x
+        return [x] if x else []
+    def _seed_count(x):
+        if isinstance(x, int):
+            return x
+        return len(x) if isinstance(x, list) else 0
+    datasets = sorted({d for p in papers for d in _list(p.get("datasets"))})
+    seed_counts = [_seed_count(p.get("seeds")) for p in papers]
+    max_seeds = max(seed_counts) if seed_counts else 0
+    seed_text = str(max_seeds) if max_seeds else "—"
+    dataset_text = str(len(datasets)) if datasets else "—"
+    empty = "" if cards else (
+        "<div class='method'><h2>暂无论文</h2>"
+        "<p class='muted'>默认不包含任何案例，避免把未发表复现结论带进公开仓库。"
+        "按 <code>site/README.md</code> 添加；格式示例见 <code>examples/worked-example/site_entry.json</code>。</p></div>"
+    )
 
     css = """
     :root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f8fb;--card:#fff;--blue:#1d4ed8;--blue2:#dbeafe;--green:#047857;--red:#b91c1c}
@@ -198,11 +216,11 @@ def main() -> int:
         "<p>从论文到可验证结果：创新点、局限、实验方法、研究逻辑、论文之间的联系与可发展方向。"
         "论文数值与复现数值分开标注；复现数值来自日志/指标文件，不编造。</p>"
         "<div class='stat'><div><b>" + str(n) + "</b>已复现论文</div>"
-        "<div><b>Pavia</b>当前数据集</div><div><b>3</b>种子（基线）</div>"
+        "<div><b>" + dataset_text + "</b>数据集</div><div><b>" + seed_text + "</b>种子（最多）</div>"
         "<div><b>" + generated + "</b>更新日期</div></div></div></header>"
         "<main class='wrap'><div class='toolbar'><input id='q' placeholder='搜索论文、方法、创新点…（如 brick、对比学习、SDEnet）'>"
         "<span>显示 <b id='count'>" + str(n) + "</b> / " + str(n) + "</span></div>"
-        + cards + method + stack + patterns + workflow + "</main>"
+        + empty + cards + method + stack + patterns + workflow + "</main>"
         "<footer class='wrap'>由 <code>scripts/build_site.py</code> 从 <code>site/papers.json</code> 生成。"
         "更新：编辑/追加 JSON → <code>python scripts/build_site.py</code>。"
         "论文数值来自论文表；复现数值来自日志/指标文件；未运行的内容不写入。</footer>"

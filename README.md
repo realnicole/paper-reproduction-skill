@@ -3,7 +3,9 @@
 An expert-level, claim-first workflow for reproducing deep learning papers. It is not a "clone, install, run" checklist: it builds a claim map, pre-registers success criteria, aligns data/metrics/protocol/baselines, audits the code down to shapes and implementation details, attributes differences with a factor tree, and produces an evidence package with a maturity scorecard.
 
 > Repository: `https://github.com/<your-account>/paper-reproduction-skill`
-> This is a reusable skill. Examples in `site/` use public papers and can be replaced or deleted.
+> This is a reusable skill. The public `site/` starts empty: add your own sanitized entries; the worked example in `examples/worked-example/` is synthetic (format only).
+
+**Language policy:** `SKILL.md`/README/templates/scripts are English for portability; the detailed methodology/code docs are Chinese; outputs follow the user's language.
 
 ## What makes it expert-level
 
@@ -118,9 +120,27 @@ repro/<slug>/
 Every metric/claim in `metrics.csv`/`evidence_map.csv` needs a source. Run:
 
 ```bash
-python scripts/check_contract.py repro/<slug>
+python scripts/freeze_criteria.py repro/<slug>      # pre-registration
+python scripts/check_contract.py repro/<slug>       # level-aware
 python scripts/check_evidence.py repro/<slug> --strict
+python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline
+python scripts/trace_shapes.py --demo                # smoke the tracer
 ```
+
+
+## HTML knowledge base
+
+The public `site/` starts **empty**: no unpublished reproduction conclusions or figures. Open [`site/index.html`](site/index.html) locally (no server), add sanitized entries, then rebuild:
+
+```bash
+python scripts/build_site.py
+# or append an entry:
+python scripts/add_paper.py --entry <entry.json>
+```
+
+Schema: `templates/site_entry.json`; a synthetic format example: `site/papers.example.json`. The worked example in `examples/worked-example/` is **synthetic** (format only, not a real paper/reproduction). Paper numbers and reproduction numbers must stay separate; no unrun results.
+
+Tests: `python -m unittest discover -s tests`
 
 ## Install / trigger
 
@@ -147,7 +167,7 @@ The first action is intake; if the paper has no code or weights, say so and down
 
 ## Privacy / sanitization
 
-No local absolute paths, usernames, lab names, server addresses, personal screenshots, API keys, or private dataset paths. Use `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>`. Case studies use public papers; paper figures are marked “论文原图，仅参考”.
+No local absolute paths, usernames, lab names, server addresses, personal screenshots, API keys, or private dataset paths. Use `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>`. The public site is empty by default; add sanitized entries only. Do not publish unpublished conclusions, private data, or personal screenshots. Paper figures are marked “论文原图，仅参考”.
 
 ## License
 

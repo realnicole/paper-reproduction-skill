@@ -1,0 +1,4 @@
+id,type,claim,factors,levels,control,metric,expected_direction,tolerance,cost,priority,status
+E1,claim,C0,method,ToyNet/ToyBaseline,same data/split/eval/seed,OA,ToyNet>Baseline,1.0,medium,high,done
+E2,ablation,C1,ToyBlock,on/off,remove/restore,same budget,OA,on>off,1.0,medium,high,done
+E3,diagnostic,C0,seed,0/1/2,none,OA,stable,1.0,low,high,done

@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "toynet",
+    "title": "ToyNet (synthetic example, format only)",
+    "venue": "Example",
+    "year": 2026,
+    "status": "SYNTHETIC — not a real paper/reproduction",
+    "task": "toy task",
+    "method": "toy method",
+    "datasets": [
+      "ToyData"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "metrics": [
+      {
+        "name": "OA",
+        "paper": "90.00",
+        "repro": "88.40±0.60",
+        "note": "synthetic example"
+      }
+    ],
+    "innovations": [
+      "example"
+    ],
+    "limitations": [
+      "example"
+    ],
+    "logic": [
+      "example"
+    ],
+    "connections": [
+      "example"
+    ],
+    "future": [
+      "example"
+    ],
+    "figures": []
+  }
+]

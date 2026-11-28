@@ -1,0 +1,3 @@
+claim,metric,paper_value,repro_value,source,figure,status,confidence
+C0,OA,90.00,88.40±0.60,paper:Table 1 (synthetic),,,partial,medium
+C1,OA,90.00,89.10,paper:Table 2 (synthetic),,,untested,low

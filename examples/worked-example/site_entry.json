@@ -1,0 +1,21 @@
+{
+  "slug": "toynet-worked-example",
+  "title": "ToyNet (SYNTHETIC example — do not cite)",
+  "venue": "Example",
+  "year": 2026,
+  "status": "SYNTHETIC — format only",
+  "task": "toy 3-class classification",
+  "method": "toy block + LN (synthetic)",
+  "datasets": ["ToyData (synthetic)"],
+  "seeds": [0, 1, 2],
+  "metrics": [
+    {"name": "OA", "paper": "90.00", "repro": "88.40±0.60", "note": "synthetic"},
+    {"name": "Kappa", "paper": "86.00", "repro": "84.20", "note": "synthetic"}
+  ],
+  "innovations": ["synthetic example"],
+  "limitations": ["synthetic; not a real paper"],
+  "logic": ["same protocol; claim map"],
+  "connections": ["none (example)"],
+  "future": ["replace with your paper"],
+  "figures": []
+}

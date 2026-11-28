@@ -1,0 +1,74 @@
+{
+  "target_level": "L2",
+  "success_criteria_hash": "4f8e2742bd8f77b0ec4f51ec3b0c553d5420cd14ed52694cfe8392ec9fd41d62",
+  "paper": {
+    "title": "ToyNet (synthetic)",
+    "venue": "Example",
+    "url": "",
+    "version": "synthetic"
+  },
+  "repo": {
+    "url": "",
+    "commit": "synthetic",
+    "license": "synthetic"
+  },
+  "environment": {
+    "os": "synthetic",
+    "gpu": "synthetic",
+    "driver": "",
+    "cuda": "",
+    "python": "",
+    "torch": "",
+    "lockfile": ""
+  },
+  "data": [
+    {
+      "name": "ToyData",
+      "version": "synthetic",
+      "hash": "synthetic",
+      "split": "80/20",
+      "preprocess": "min-max"
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "commands": [
+    {
+      "stage": "baseline",
+      "cmd": "python train.py --seed 0",
+      "seed": 0
+    }
+  ],
+  "metrics": [
+    {
+      "name": "OA",
+      "definition": "accuracy",
+      "source": "paper:Table 1 (synthetic)"
+    }
+  ],
+  "model_selection": "source-val",
+  "expected": [
+    {
+      "metric": "OA",
+      "paper": 90.0,
+      "tolerance": 1.0,
+      "source": "paper:Table 1 (synthetic)"
+    }
+  ],
+  "artifacts": {
+    "logs": "logs/",
+    "metrics": "05_metrics/",
+    "figures": "figures/",
+    "checkpoints": ""
+  },
+  "evidence": [
+    {
+      "claim": "C0",
+      "metric": "OA",
+      "source": "paper:Table 1 (synthetic)"
+    }
+  ]
+}

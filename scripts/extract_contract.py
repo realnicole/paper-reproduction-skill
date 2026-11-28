@@ -82,6 +82,7 @@ def main() -> int:
         "files_scanned": len(files),
         "argparse": args_found,
         "signals": {k: sorted(set(v))[:20] for k, v in signals.items()},
+        "_warning": "HEURISTIC DRAFT: values are not proven to be used; verify manually. Do not treat this as a contract.",
         "todo": [
             "verify data/version/split/hash against the paper",
             "verify metric definitions and ignored labels",

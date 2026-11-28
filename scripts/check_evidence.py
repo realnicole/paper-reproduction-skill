@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Check that every metric row has an existing evidence source."""
+"""Check that every metric row has a valid evidence source.
+
+Source conventions:
+- file:path or path: local file, must exist (relative to the paper dir)
+- paper:..., ref:..., url:..., table:...: external citation, only non-empty
+- anything else: treated as a local path; if missing, it is an error
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,13 +13,15 @@ import csv
 import sys
 from pathlib import Path
 
+REF_PREFIXES = ("paper:", "ref:", "url:", "table:", "doi:", "arxiv:")
+FILE_PREFIXES = ("file:", "path:")
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check metrics.csv evidence sources.")
     ap.add_argument("paper", help="path to repro/<slug>")
-    ap.add_argument("--strict", action="store_true", help="exit 1 if any source is missing")
+    ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
-
     paper = Path(args.paper).resolve()
     csv_path = paper / "05_metrics" / "metrics.csv"
     if not csv_path.exists():
@@ -36,24 +44,34 @@ def main() -> int:
             if not source:
                 problems.append(f"line {i}: {metric}: empty source")
                 continue
-            # allow "path#L12" / "path (line 12)"
-            p = source.split("#", 1)[0].split(" (", 1)[0].strip()
+            low = source.lower()
+            if low.startswith(REF_PREFIXES):
+                if not source.split(":", 1)[1].strip():
+                    problems.append(f"line {i}: {metric}: empty reference source")
+                continue
+            p = source
+            if low.startswith(FILE_PREFIXES):
+                p = source.split(":", 1)[1].strip()
+            elif ":" in source and not (len(source) > 1 and source[1] == ":"):
+                # unknown prefix: do not silently accept it
+                problems.append(f"line {i}: {metric}: unknown source prefix; use file: or paper:/ref:")
+                continue
             candidate = Path(p)
             if not candidate.is_absolute():
                 candidate = paper / candidate
             if not candidate.exists():
-                problems.append(f"line {i}: {metric}: source not found: {source}")
+                problems.append(f"line {i}: {metric}: file source not found: {source}")
 
     print(f"[info] paper: {paper}")
     print(f"[info] metric rows: {rows}")
     if problems:
         print("[warn] evidence problems:")
-        for p in problems:
-            print("  -", p)
+        for x in problems:
+            print("  -", x)
         if args.strict:
             return 1
     else:
-        print("[ok] every metric row has an existing source")
+        print("[ok] every metric row has a valid source (paper/file)")
     return 0
 
 

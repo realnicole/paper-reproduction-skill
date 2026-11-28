@@ -1,22 +1,14 @@
-# HTML 知识库
+# HTML knowledge base
 
-打开 `index.html` 即可（纯静态，无需服务器）。
+默认 **空**：公开仓库不包含任何复现结论或结果图，避免泄露未发表工作。
 
-## 更新
+## 添加论文
+1. 编辑 `papers.json`（schema 见 `templates/site_entry.json`；`papers.example.json` 是合成格式示例）。
+2. 把图放到 `site/figures/`，JSON 用相对路径 `figures/xxx.png`。
+3. `python scripts/build_site.py`。
+4. 打开 `index.html`。
 
-1. 编辑/追加 `papers.json`（schema 见 `templates/site_entry.json`）；
-2. 把新图放到 `site/figures/`，在 JSON 里写相对路径 `figures/xxx.png`；
-3. 运行：
-
-```bash
-python scripts/build_site.py
-```
-
-页面会重新生成。也可以用 `python scripts/add_paper.py --entry <entry.json>` 追加并自动重建。
-
-## 内容原则
-
-- 每篇论文包含：创新点、不足、实验方法、研究逻辑、与其他论文的联系、可发展方向；
-- 论文数值与复现数值分列，不混在一起；
-- 复现数值必须来自日志/指标文件；
-- 没跑的内容不写，或明确标注“未运行”。
+## 规则
+- 论文数值 vs 复现数值分列；每个数字有 source。
+- 未发表结论/图默认不进公开仓库；需要公开时先脱敏/征得同意。
+- 没有跑的内容不写，或明确“未运行”。
