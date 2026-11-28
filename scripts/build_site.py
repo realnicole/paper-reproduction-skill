@@ -178,16 +178,15 @@ def main() -> int:
     """
     workflow = """
     <section class="workflow">
-      <h2>复现工作流（C1–C7）</h2>
+      <h2>复现工作流（L0–L4）</h2>
+      <p class="muted">复现单位是 claim，不是单一 OA；指标接近 ≠ 结论被复现。每个阶段有 gate，失败要写 partial report。</p>
       <ol>
-        <li><b>C1 时间预算</b>：先问 2–4h / 1–3d / 1–2w，再决定深度；仓库审计、环境、数据、训练、测试。</li>
-        <li><b>C2 论文介绍</b>：研究问题、方法、数据集、指标；模块到文件/函数；定性结果图。</li>
-        <li><b>C3 创新/局限/启发</b>：419 四种 idea 方式 + 423 声明-证据闭环 + 424 问题-模块-贡献-实验四列表。</li>
-        <li><b>C4 知识库</b>：每次复现追加 <code>site/papers.json</code>，运行 <code>python scripts/build_site.py</code> 重建本页。</li>
-        <li><b>C5 红线</b>：不改核心代码、先问再动、证据可追溯、不防御、批判性。</li>
-        <li><b>C6 归档</b>：环境/日志/结果/指标/代码讲解/审稿/创新点分目录。</li>
-        <li><b>C7 PPT</b>：复现结束主动询问是否生成组会汇报。</li>
+        <li><b>L0/L1</b>：环境/数据/模型 smoke；主指标在预注册容差内（单次）。</li>
+        <li><b>L2</b>：数据/metric/protocol 对齐 + 多 seed + mean±std/CI。</li>
+        <li><b>L3</b>：C0/C1 claim + ablation/control + 同协议 baseline + 定性一致。</li>
+        <li><b>L4</b>：差异归因树 + 泄漏/公平/统计 + 边界/负结果 + 批判性复盘。</li>
       </ol>
+      <p class="muted">主线：P0 intake/contract + claim map → P1 文献定位 → P2 实验设计 → P3 代码审计/代码思考 → P4 基线对齐/数据/metric/泄漏审计 → P5 多 seed 证据 → P6 对比/消融/敏感性 → P7 归因/审稿 → P8 报告/代码讲解/scorecard/site/PPT → P9 clean-room/归档。</p>
     </section>
     """
 

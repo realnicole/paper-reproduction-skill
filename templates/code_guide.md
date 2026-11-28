@@ -1,12 +1,32 @@
-# 代码阅读指南：<paper>
+# Code reading guide
 
-## 0. 阅读顺序
-README → 数据入口 → 模型定义 → 训练/推理 → 指标
+## 0. Ladder
+L1 run → L2 call graph → L3 shape/grad → L4 paper reconciliation → L5 dynamics → L6 diagnostic modifications.
 
-## 1. 目录与入口
-## 2. 数据如何进来（形状/归一化/切 patch）
-## 3. 模型各模块（文件/函数/行）
-## 4. 损失函数
-## 5. 训练/测试流程与关键参数
-## 6. 建议断点/打印点
-## 7. 代码坑与兼容性
+## 1. Skeleton
+entry/config → data → model → loss → train/infer → metric.
+
+## 2. Data
+split/preprocess/aug/label mapping/ignored labels/sampler.
+
+## 3. Model
+forward shapes/order/norm/init/pretrained/frozen.
+
+## 4. Loss
+weights/reduction/temperature/stop-gradient.
+
+## 5. Training
+optimizer/schedule/warmup/clip/EMA/AMP/batch/selection.
+
+## 6. Code–paper reconciliation
+| paper | code | shape | discrepancy | impact |
+|---|---|---|---|---|
+
+## 7. Tensor/training dynamics
+shapes/grad/memory/curves.
+
+## 8. Breakpoints/instrumentation
+hooks/prints; no core edits; diff.
+
+## 9. Anti-patterns
+hardcoded paths, test-set tuning, best-only, silent default changes.

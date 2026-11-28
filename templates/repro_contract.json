@@ -1,0 +1,13 @@
+{
+  "paper": {"title": "", "venue": "", "url": "", "version": ""},
+  "repo": {"url": "", "commit": "", "license": ""},
+  "environment": {"os": "", "gpu": "", "driver": "", "cuda": "", "python": "", "torch": "", "lockfile": ""},
+  "data": [{"name": "", "version": "", "hash": "", "split": "", "preprocess": ""}],
+  "seeds": [0, 1, 2],
+  "commands": [{"stage": "baseline", "cmd": "", "seed": 0}],
+  "metrics": [{"name": "OA", "definition": "", "source": ""}],
+  "model_selection": "source-val | target-best | last | other",
+  "expected": [{"metric": "OA", "paper": 0.0, "tolerance": 0.0, "source": ""}],
+  "artifacts": {"logs": "", "metrics": "", "figures": "", "checkpoints": ""},
+  "evidence": [{"claim": "C0-1", "metric": "", "source": ""}]
+}

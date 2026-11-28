@@ -1,0 +1,19 @@
+{
+  "run_id": "",
+  "stage": "baseline",
+  "command": "",
+  "config": "",
+  "config_hash": "",
+  "repo_commit": "",
+  "seed": 0,
+  "environment": {"gpu": "", "cuda": "", "torch": "", "python": ""},
+  "start": "",
+  "end": "",
+  "runtime_sec": 0,
+  "peak_memory_mb": 0,
+  "log": "",
+  "metrics": "",
+  "figures": [],
+  "checkpoint": "",
+  "notes": ""
+}

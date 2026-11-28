@@ -1,57 +1,80 @@
 # paper-reproduction-skill
 
-A general, evidence-first workflow for reproducing deep learning papers. Give it a paper or GitHub link; it asks for a time budget, audits the repo without modifying core code, prepares the environment/data, runs a baseline, records metrics/figures, supports multi-seed and hyperparameter comparisons, writes a code-reading guide and a review, updates a static knowledge site, and asks whether to generate a group-meeting deck.
+An expert-level, claim-first workflow for reproducing deep learning papers. It is not a "clone, install, run" checklist: it builds a claim map, pre-registers success criteria, aligns data/metrics/protocol/baselines, audits the code down to shapes and implementation details, attributes differences with a factor tree, and produces an evidence package with a maturity scorecard.
 
-> Repository: `https://github.com/<your-account>/paper-reproduction-skill`  
-> This is a reusable skill, not a paper-specific project. Examples in `site/` use public papers and can be replaced or deleted.
+> Repository: `https://github.com/<your-account>/paper-reproduction-skill`
+> This is a reusable skill. Examples in `site/` use public papers and can be replaced or deleted.
 
-## What is included
+## What makes it expert-level
 
-| Path | Purpose |
+| Layer | What it does |
 |---|---|
-| `SKILL.md` | The skill itself (C1–C7, red lines, stages, checks) |
-| `docs/技能说明.md` | Detailed trigger/output/C1–C7 mapping |
-| `docs/复现检查清单.md` | Delivery checklist |
-| `docs/技能使用手册.md` | The seven external research skills: purpose, invocation, pipelines |
-| `docs/技能集成.md` | How the seven skills plug into each reproduction stage |
-| `docs/高频复现模式.md` | Distilled reproduction pitfalls (compat, data, selection, seeds, evidence) |
-| `docs/论文图片理解.md` | How to use the paper-writing/experiment-design slides (419–424) |
-| `templates/` | Plan, logs, change log, metrics CSV, report, code guide, review, innovation, site entry, PPT outline |
-| `scripts/` | Workspace init, repo audit, evidence check, site build, skill setup |
-| `site/` | Static HTML knowledge base (`index.html`) seeded with two public-paper examples |
+| Claim-first | reproduces **claims** (C0 main, C1 supporting, C2 auxiliary, C3 incidental), not just a metric |
+| L0–L4 maturity | environment → baseline → stability → claim-level → critical reproduction, with gates |
+| Experiment design | factors/levels, controls, negative controls, sensitivity, interactions, statistical power |
+| Baseline alignment | official implementation/weights/eval, data/split/metric/test-time/model-selection alignment |
+| Reproducibility contract | env lock, data hash/split, seeds, commands, run manifest, clean-room rerun |
+| Difference attribution | metric → data → protocol → implementation → hyperparameters → environment → paper ambiguity |
+| Code thinking | skeleton, hidden implementation details, tensor/gradient/memory trace, training dynamics, code–paper reconciliation |
+| Critical review | leakage, unfair baselines, test-time tuning, transductive selection, cherry-picked seeds, missing ablations, statistics, compute fairness |
+| Generic by design | GitHub/arXiv/PDF inputs; code/no-code/partial-code; single/multi-GPU/CPU; learner/researcher/reviewer/engineer personas |
+| Seven-skill fusion | literature, writing, plotting, diagrams, review, audit, new experiments — with handoffs and provenance |
 
-## Install / trigger
+Read the detail:
 
-Copy the repo to your Agent's skill directory:
+- [`docs/专家级复现方法论.md`](docs/专家级复现方法论.md) — L0–L4, claim map, experiment design, baseline alignment, contract, success criteria, attribution, critical review.
+- [`docs/专家级代码思考.md`](docs/专家级代码思考.md) — code skeleton, hidden details, tensor/gradient/training dynamics, code–paper reconciliation, engineering, script contract.
+- [`docs/融合映射.md`](docs/融合映射.md) — seven-skill handoffs, verification, provenance.
+- [`docs/诊断报告.md`](docs/诊断报告.md) — why the previous version was shallow (maintainers).
+- [`docs/高频复现模式.md`](docs/高频复现模式.md) — distilled symptoms/checks/fixes.
+- [`docs/技能说明.md`](docs/技能说明.md) — triggers, inputs, outputs, phases.
+- [`docs/复现检查清单.md`](docs/复现检查清单.md) — gates G0–G4.
 
-```bash
-cp -r <path-to-repo> ~/.claude/skills/paper-reproduction
-```
+## Input modes (ask first)
 
-Or reference the file directly:
+| Mode | Input | What is possible |
+|---|---|---|
+| A | code + official weights + data | L0–L4 |
+| B | code, no weights/data | L0–L3; training/data acquisition |
+| C | paper only (arXiv/PDF) | reimplementation plan; L0–L1 max without a run |
+| D | partial code | infer/eval audit; training may be impossible |
+| E | official + third-party code | oracle comparison; attribution |
+| F | review-only | no run; claim/evidence/code audit |
+
+Always ask: time budget, GPU, data/weights access, persona (learner/researcher/reviewer/engineer), target claims. Never assume a GitHub repo, one dataset, or one GPU.
+
+## Maturity levels and gates
+
+| Level | Meaning | Gate |
+|---|---|---|
+| L0 | env/data/model smoke | G0 + G1 |
+| L1 | main metric within pre-registered tolerance | G2 |
+| L2 | aligned protocol + multi-seed mean±std/CI | G2 |
+| L3 | core claims + ablations/controls + same-protocol baseline + qualitative | G3 |
+| L4 | attribution + robustness/boundary + negative results + critique | G4 |
+
+**Metric match ≠ claim reproduced.** Report metric status and claim status separately; a failed/partial/negative reproduction is a valid output.
+
+## Workflow
 
 ```text
-Read paper-reproduction-skill/SKILL.md and reproduce this paper: <paper-or-repo-link>
+P0 Intake/contract + claim map
+P1 Literature positioning (arxiv + Supervisor deep-research)
+P2 Experiment design (factors/controls/sensitivity/statistics)
+P3 Code audit + code thinking (shape/gradient/dynamics/reconciliation)
+P4 Baseline alignment + data/metric/leakage audit
+P5 Baseline run + multi-seed evidence + run manifest
+P6 Comparisons/ablations/sensitivity (if depth; same-protocol baselines)
+P7 Difference attribution + critical review
+P8 Report/code guide/scorecard/site/PPT
+P9 Clean-room rerun + archive + final scorecard
 ```
 
-Natural-language triggers:
+Each phase has a gate; do not advance on a failed gate. Stop and write a partial report when data is unavailable, the claim is untestable, the code is broken beyond a shim, or the budget is exhausted.
 
-- “复现这篇论文：<repo>”
-- “跑一下这篇论文的代码，给我指标、图、代码讲解”
-- “按 paper-reproduction 复现，我有 3 天 / 1 周”
-- “先问我时间预算再开始”
+## Seven-skill stack
 
-The first action is always a time-budget question:
-
-| Option | Time | Depth |
-|---|---|---|
-| 仅推理/冒烟 | 2–4 小时 | released weights + one dataset; no full training |
-| 完整训练（单数据集/单种子） | 1–3 天 | baseline + metrics/curves/maps |
-| 完整复现 + 对比/消融 | 1–2 周 | multi-dataset, multi-seed, hyperparameter comparisons |
-
-## The seven-skill stack (optional, external)
-
-The skill **orchestrates** seven public research-skill repos; it does not vendor them. Install once:
+The skill **orchestrates** seven public research skills; it does not vendor them. Install:
 
 ```bash
 python scripts/setup_skills.py --dest ./skills
@@ -59,88 +82,72 @@ python scripts/setup_skills.py --dest ./skills
 python scripts/setup_skills.py --dest ./skills --ssh
 ```
 
-| id | Role | Entry (relative to `<skills-dir>/`) |
-|---|---|---|
-| supervisor | literature, plan/idea critique, writing, review, figure design | `supervisor/skills/README.md` |
-| arxiv | related-work search, metadata/PDF | `arxiv/SKILL.md` |
-| paperbanana | method/motivation diagram drafts (bitmap) | `paperbanana/skill/SKILL.md` |
-| figures4papers | paper-grade data plots | `figures4papers/scientific-figure-making/SKILL.md` |
-| paper-orchestra | paper draft pipeline (LaTeX) | `paper-orchestra/README.md` |
-| autoresearch | new experiments only, isolated GPU/branch | `autoresearch/program.md` |
-| ai-research-skills | ideation, writing, plotting, ARA audit/review | `ai-research-skills/README.md` |
+| Stage | Skill | Handoff | Verification |
+|---|---|---|---|
+| Literature | arxiv + Supervisor deep-research | related_work with IDs | citations verified; abstract ≠ full text |
+| Claim/design | Supervisor tech-paper-template + idea-evaluator | claim map/pre-mortem | C0 has experiment/metric/tolerance |
+| Code audit | AI-research-SKILLs ARA compiler | audit artifact/code map | no execution; internal consistency |
+| Plots | figures4papers + academic-plotting | plot scripts/PNG/PDF | numbers from metrics/logs |
+| Diagrams | PaperBanana + Supervisor figure-designer | PNG drafts | labels/arrows human-checked |
+| Writing | Supervisor paper-writer + paper-orchestra | report/LaTeX | citations/numbers verified |
+| Review | Supervisor pre-submission-reviewer + AI rigor-reviewer | CRITICAL/MAJOR/MINOR | simulated review only |
+| New experiments | autoresearch | results.tsv | isolated branch/GPU; not reproduction |
 
-Stage mapping and invocation examples: [`docs/技能集成.md`](docs/技能集成.md). External skills do not override the red lines; their citations/figures/numbers must be verified against the paper/logs.
-
-## Distilled reproduction patterns
-
-Run the read-only audit on any repo:
-
-```bash
-python scripts/audit_repo.py <paper-repo> > auto_audit.md
-```
-
-It flags common issues such as Python-2 `.next()`, `torch.load` without `weights_only`, missing `torch.save`, hard-coded paths, data-reader clues, seed handling, and split logic. Full symptom/check/fix table: [`docs/高频复现模式.md`](docs/高频复现模式.md).
-
-Key patterns:
-
-- **Compatibility**: `.next()` and torch `weights_only` are common; prefer a runtime shim over editing source.
-- **Data**: verify `.mat` v5 vs v7.3, keys (`ori_data`/`map`), orientation, and per-class counts against the paper before training.
-- **Checkpoints**: many repos never call `torch.save`; add saving in a work copy and record the diff.
-- **Model selection**: distinguish target-best (transductive) from source-val `best.pkl`; report both and label a protocol diagnostic separately.
-- **Seeds**: report mean±std over at least 3 seeds; a single best run is not the mean.
-- **Class-level evidence**: aggregate OA can hide a collapsed class; always show per-class/confusion.
-- **Evidence**: every metric row in `05_metrics/metrics.csv` needs a source; run `check_evidence.py --strict`.
+Full mapping and provenance: [`docs/融合映射.md`](docs/融合映射.md). External skills produce drafts/suggestions, not evidence.
 
 ## Output layout
 
 ```text
 repro/<slug>/
-  00_meta/meta.json
-  01_repo_audit/repo_audit.md, auto_audit.md
-  02_env/env.md
-  03_data/data.md
-  04_logs/run_log.md, change_log.md
-  05_metrics/metrics.csv
-  06_results/            # figures, maps, checkpoints
-  07_code_guide/code_guide.md
-  08_review/review.md
-  09_innovation/innovation.md
-  10_report/results_report.md
-  11_site/site_entry.json
-  12_ppt/ppt_outline.md
+  00_meta/            intake.md, repro_contract.json, meta.json
+  01_repo_audit/      repo_audit.md, auto_audit.md, claim_map.md,
+                      code_paper_reconciliation.md, tensor_trace.md
+  02_env/             env.md
+  03_data/            data.md, metric_audit.md, data_leakage.md, baseline_alignment.md
+  04_logs/            run_log.md, change_log.md, run_manifest.json, training_dynamics.md
+  05_metrics/         metrics.csv, experiment_matrix.csv, evidence_map.csv
+  06_results/         figures, maps, checkpoints, figure_plan.md, qualitative_rubric.md
+  07_code_guide/      code_guide.md
+  08_review/          review.md, critical_review.md, difference_attribution.md
+  09_innovation/      innovation.md
+  10_report/          results_report.md, repro_scorecard.md
+  11_site/            site_entry.json
+  12_ppt/             ppt_outline.md
 ```
 
-Run `python scripts/check_evidence.py repro/<slug> --strict` before delivery.
-
-## HTML knowledge base
-
-Open [`site/index.html`](site/index.html) locally (no server needed). It contains paper cards with innovations, limitations, method, logic, connections, future directions, paper-vs-reproduction metrics, and result figures.
-
-Update:
+Every metric/claim in `metrics.csv`/`evidence_map.csv` needs a source. Run:
 
 ```bash
-python scripts/build_site.py
-# or append an entry:
-python scripts/add_paper.py --entry <entry.json>
+python scripts/check_contract.py repro/<slug>
+python scripts/check_evidence.py repro/<slug> --strict
 ```
 
-Schema: `templates/site_entry.json`. **Paper numbers and reproduction numbers must stay separate; no unrun results.**
+## Install / trigger
 
-## C1–C7 at a glance
+```bash
+cp -r <path-to-repo> ~/.claude/skills/paper-reproduction
+```
 
-| ID | Capability |
-|---|---|
-| C1 | Ask time budget → depth; audit env/data; baseline; test |
-| C2 | Paper introduction, module-to-code mapping, qualitative result figures |
-| C3 | Innovations, limitations, reviewer-style critique, idea generation (419/423/424) |
-| C4 | Static HTML knowledge site, appended/rebuild on every reproduction |
-| C5 | Hard-coded red lines (no core-code edits, evidence, no defensiveness) |
-| C6 | Classified artifact directories |
-| C7 | Ask whether to generate a group-meeting PPT |
+Or reference `SKILL.md` directly. Triggers:
+
+- “复现这篇论文：<GitHub/arXiv/PDF>”
+- “审一下这篇论文的代码和 claim”
+- “复现，我有 3 天 / 1 周；GPU 是 …；数据在 …”
+- “先问我时间/GPU/数据，再开始”
+
+The first action is intake; if the paper has no code or weights, say so and downgrade the mode instead of faking a run.
+
+## What changed vs the earlier version
+
+- Added claim map, experiment matrix, pre-registered success criteria, baseline alignment, repro contract, run manifest, metric/data-leakage audits, attribution tree, scorecard, and clean-room rerun.
+- Added expert code thinking: skeleton, hidden implementation details, tensor/gradient/memory trace, training dynamics, code–paper reconciliation, engineering/numerics, script contract.
+- Made the skill generic: six input modes, four personas, no local paths/dataset/GPU assumptions; arXiv/PDF-only and review-only are first-class.
+- Upgraded the seven-skill integration from a table to handoffs, verification, and provenance.
+- Kept C1–C7 as an output/constraint compatibility layer; the main line is L0–L4 + claim/evidence/attribution.
 
 ## Privacy / sanitization
 
-This repository must not contain local absolute paths, usernames, lab names, server addresses, WeChat/screenshot filenames, API keys, or private dataset paths. Use `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>` placeholders. Case studies use public papers; paper figures are marked “论文原图，仅参考”.
+No local absolute paths, usernames, lab names, server addresses, personal screenshots, API keys, or private dataset paths. Use `<workspace>`, `<skills-dir>`, `<paper-materials>`, `<repo-url>`. Case studies use public papers; paper figures are marked “论文原图，仅参考”.
 
 ## License
 

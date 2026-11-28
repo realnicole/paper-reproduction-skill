@@ -1,14 +1,37 @@
-# 交付前检查
+# Final checklist（G0–G4）
 
-- [ ] 时间预算/深度已记录
-- [ ] 仓库审计（commit/代码坑）
-- [ ] 环境/数据校验 + 冒烟
-- [ ] 基线日志/指标/定性图
-- [ ] 论文 vs 复现表 + 每类/混淆/曲线
-- [ ] 对比实验（改了什么/为什么）
-- [ ] 代码讲解
-- [ ] 审稿/创新点（声明-证据分离）
-- [ ] site/papers.json + 重建 index.html
-- [ ] check_evidence.py 通过或例外已解释
-- [ ] 已询问组会 PPT
-- [ ] 核心代码未改；work-copy diff 已记录
+## G0 Intake / contract / claim
+- [ ] persona / mode / time / GPU / data / weights
+- [ ] C0/C1/C2/C3 claim map; each C0 has experiment/metric/tolerance/code/falsifier
+- [ ] metric definitions + protocol + repro_contract
+
+## G1 Alignment / smoke
+- [ ] official oracle (or explicitly unavailable)
+- [ ] data/split/preprocess/label mapping/metric/test-time/model-selection aligned
+- [ ] data leakage audit
+- [ ] baseline same-protocol plan
+- [ ] one-batch smoke
+- [ ] code–paper reconciliation
+
+## G2 Baseline
+- [ ] documented recipe vs paper-best difference recorded
+- [ ] run manifest + logs + metrics + figures
+- [ ] multi-seed mean±std/CI (per depth)
+- [ ] metric_status and claim_status separated
+
+## G3 Claims / controls
+- [ ] C0/C1 evidence
+- [ ] ablations/controls/negative controls
+- [ ] same-protocol baseline or explicit limitation
+- [ ] sensitivity
+- [ ] qualitative rubric
+
+## G4 Attribution / critique / scorecard
+- [ ] factor tree with evidence/confidence
+- [ ] leakage/fairness/statistics/transductive/cherry-pick review
+- [ ] falsification
+- [ ] scorecard L0–L4
+- [ ] unrun/uncertain list
+- [ ] evidence check
+- [ ] site/PPT asked; public artifacts sanitized
+- [ ] no core code edits; diffs recorded

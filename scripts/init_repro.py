@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a classified reproduction workspace from the skill templates."""
+"""Create a classified, expert-level reproduction workspace from templates."""
 from __future__ import annotations
 
 import argparse
@@ -13,22 +13,39 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates"
 
 DIRS = [
-    "00_meta", "01_repo_audit", "02_env", "03_data",
-    "04_logs", "05_metrics", "06_results", "07_code_guide",
-    "08_review", "09_innovation", "10_report", "11_site", "12_ppt",
+    "00_meta", "01_repo_audit", "02_env", "03_data", "04_logs",
+    "05_metrics", "06_results", "07_code_guide", "08_review",
+    "09_innovation", "10_report", "11_site", "12_ppt",
 ]
 
-TEMPLATE_MAP = {
+MAP = {
+    "00_meta/input_intake.md": "input_intake.md",
+    "00_meta/repro_contract.json": "repro_contract.json",
     "01_repo_audit/repo_audit.md": "repo_audit.md",
+    "01_repo_audit/claim_map.md": "claim_map.md",
+    "01_repo_audit/code_paper_reconciliation.md": "code_paper_reconciliation.md",
+    "01_repo_audit/tensor_trace.md": "tensor_trace.md",
     "02_env/env.md": "env.md",
     "03_data/data.md": "data.md",
+    "03_data/metric_audit.md": "metric_audit.md",
+    "03_data/data_leakage.md": "data_leakage.md",
+    "03_data/baseline_alignment.md": "baseline_alignment.md",
     "04_logs/run_log.md": "run_log.md",
     "04_logs/change_log.md": "change_log.md",
+    "04_logs/run_manifest.json": "run_manifest.json",
+    "04_logs/training_dynamics.md": "training_dynamics.md",
     "05_metrics/metrics.csv": "metrics_table.csv",
+    "05_metrics/experiment_matrix.csv": "experiment_matrix.csv",
+    "05_metrics/evidence_map.csv": "evidence_map.csv",
+    "06_results/figure_plan.md": "figure_plan.md",
+    "06_results/qualitative_rubric.md": "qualitative_rubric.md",
     "07_code_guide/code_guide.md": "code_guide.md",
     "08_review/review.md": "review.md",
+    "08_review/critical_review.md": "critical_review.md",
+    "08_review/difference_attribution.md": "difference_attribution.md",
     "09_innovation/innovation.md": "innovation.md",
     "10_report/results_report.md": "results_report.md",
+    "10_report/repro_scorecard.md": "repro_scorecard.md",
     "11_site/site_entry.json": "site_entry.json",
     "12_ppt/ppt_outline.md": "ppt_outline.md",
     "repro_plan.md": "repro_plan.md",
@@ -37,27 +54,29 @@ TEMPLATE_MAP = {
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Create a paper reproduction workspace.")
-    ap.add_argument("--slug", required=True, help="short paper slug, e.g. ldgnet")
-    ap.add_argument("--title", default="", help="paper title")
-    ap.add_argument("--repo", default="", help="paper repository or paper URL")
-    ap.add_argument("--venue", default="", help="venue / year")
-    ap.add_argument("--time-budget", default="", help="2-4h / 1-3d / 1-2w")
-    ap.add_argument("--depth", default="", help="inference / full-training / full-comparison")
-    ap.add_argument("--out", default=str(ROOT / "repro"), help="output root")
-    ap.add_argument("--force", action="store_true", help="overwrite an existing workspace")
+    ap = argparse.ArgumentParser(description="Create an expert-level reproduction workspace.")
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--title", default="")
+    ap.add_argument("--repo", default="")
+    ap.add_argument("--venue", default="")
+    ap.add_argument("--mode", default="", help="A-F")
+    ap.add_argument("--persona", default="", help="learner/researcher/reviewer/engineer")
+    ap.add_argument("--time-budget", default="")
+    ap.add_argument("--gpu", default="")
+    ap.add_argument("--target-level", default="L0-L4")
+    ap.add_argument("--out", default=str(ROOT / "repro"))
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    out_root = Path(args.out).resolve()
-    paper = out_root / args.slug
+    paper = Path(args.out).resolve() / args.slug
     if paper.exists() and not args.force:
-        print(f"[error] {paper} already exists; use --force to overwrite", file=sys.stderr)
+        print(f"[error] {paper} exists; use --force", file=sys.stderr)
         return 2
     paper.mkdir(parents=True, exist_ok=True)
     for d in DIRS:
         (paper / d).mkdir(parents=True, exist_ok=True)
 
-    for rel, tpl in TEMPLATE_MAP.items():
+    for rel, tpl in MAP.items():
         dst = paper / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         src = TEMPLATES / tpl
@@ -66,26 +85,21 @@ def main() -> int:
         else:
             dst.write_text(f"# {rel}\n", encoding="utf-8")
 
+    (paper / "01_repo_audit" / "auto_audit.md").write_text("# Auto audit\n\nRun: python scripts/audit_repo.py <repo>\n", encoding="utf-8")
     (paper / "06_results" / "README.md").write_text(
-        "# 结果图与 checkpoint\n\n把训练曲线、混淆矩阵、分类图、错误图、checkpoint 放在这里；文件名带 seed/日期。\n",
+        "# Results\n\nCurves, confusion matrices, maps, checkpoints; filenames include seed/date. Paper figures must be labeled '论文原图，仅参考'.\n",
         encoding="utf-8",
     )
 
     meta = {
-        "slug": args.slug,
-        "title": args.title,
-        "repo": args.repo,
-        "venue": args.venue,
-        "time_budget": args.time_budget,
-        "depth": args.depth,
+        "slug": args.slug, "title": args.title, "repo": args.repo, "venue": args.venue,
+        "mode": args.mode, "persona": args.persona, "time_budget": args.time_budget,
+        "gpu": args.gpu, "target_level": args.target_level,
         "created": dt.date.today().isoformat(),
     }
-    (paper / "00_meta" / "meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (paper / "00_meta" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[ok] workspace: {paper}")
-    print(f"[ok] meta:      {paper / '00_meta' / 'meta.json'}")
-    print("[next] fill repro_plan.md, then audit the repo without modifying it.")
+    print("[next] fill 00_meta/input_intake.md + repro_contract.json + claim_map.md; then audit the repo.")
     return 0
 
 

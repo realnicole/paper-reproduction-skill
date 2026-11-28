@@ -1,14 +1,47 @@
-# 复现结果报告：<paper>
+# Reproduction report
 
-## 1. 摘要与结论
-## 2. 论文背景与问题
-## 3. 复现环境
-## 4. 复现方法（数据/命令/复现依据）
-## 5. 定量结果（论文 vs 复现）
-## 6. 训练曲线/混淆矩阵/每类精度
-## 7. 定性结果图
-## 8. 结果解读（差距来源）
-## 9. 对比实验（改了什么/为什么/结果）
-## 10. 问题与解决（未改核心代码）
-## 11. 结论、可信度、局限
-## 12. 附录（命令/日志/文件路径）
+## 1. Executive summary
+- level L0–L4:
+- metric status:
+- claim status:
+- confidence:
+
+## 2. Paper and claims
+- problem/setting:
+- C0/C1/C2/C3:
+- paper evidence:
+
+## 3. Environment and protocol
+- env/hardware:
+- data/split/metric:
+- model selection/test-time:
+- contract/run manifest:
+
+## 4. Method and code
+- method overview:
+- code map:
+- implementation details:
+- code–paper reconciliation:
+
+## 5. Results
+- paper vs ours (multi-seed mean±std):
+- per-class/confusion:
+- qualitative:
+- baseline same protocol:
+
+## 6. Difference attribution
+- tree/evidence/confidence:
+- most likely cause:
+- remaining uncertainty:
+
+## 7. Critical review
+- leakage/fairness/statistics:
+- missing ablations:
+- scope/generalization:
+- falsification:
+
+## 8. Limitations and not-run
+- ...
+
+## 9. Artifacts
+- logs/metrics/figures/contract/manifest:
