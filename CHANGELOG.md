@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.2 — presentation QA and data dtype lessons
+
+- Added `scripts/check_pptx.py`: flags picture-over-text/table, picture-on-picture overlap, off-slide shapes, speaker notes, local/file paths, AI phrases, and result pages below a picture-area target.
+- Added `templates/ppt_layout_checklist.md`; updated `templates/ppt_outline.md`, `templates/final_checklist.md`, `SKILL.md`, `README.md`, `docs/技能说明.md`, `docs/复现检查清单.md`.
+- Added `templates/data.md` dtype checks: GT dtype, 1-based/0-based labels, `long()` casting, and `n_classes` as Python int.
+- Added `docs/复盘_复现与组会汇报.md` with the real-project lessons.
+- Tests: 9 passed, including a PPT picture-over-text regression.
+
 ## 2.1.1 — real-paper pilot fixes (LDGnet/SDEnet)
 
 - `stats.py`: paired comparison now refuses different seed sets by default (previously it silently used the intersection); `--allow-partial-pairs` is explicit. Added a regression test.

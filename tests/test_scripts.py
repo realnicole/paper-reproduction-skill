@@ -11,7 +11,7 @@ SCRIPTS = REPO / "scripts"
 
 def run(script, *args, cwd=None):
     return subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, args)],
-                          capture_output=True, text=True, cwd=cwd)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
 
 
 class TestScripts(unittest.TestCase):
@@ -47,6 +47,28 @@ class TestScripts(unittest.TestCase):
             text = out.read_text(encoding="utf-8")
             self.assertIn("# Auto audit", text)
             self.assertIn("—", text)
+
+
+    def test_check_pptx_overlap(self):
+        import importlib.util
+        if importlib.util.find_spec("pptx") is None or importlib.util.find_spec("PIL") is None:
+            self.skipTest("python-pptx/Pillow not installed")
+        from PIL import Image
+        from pptx import Presentation
+        from pptx.util import Inches
+        with tempfile.TemporaryDirectory() as d:
+            img = Path(d) / "x.png"
+            Image.new("RGB", (20, 20), (255, 255, 255)).save(img)
+            deck = Path(d) / "deck.pptx"
+            prs = Presentation()
+            slide = prs.slides.add_slide(prs.slide_layouts[6])
+            tb = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(4), Inches(1))
+            tb.text = "important text"
+            slide.shapes.add_picture(str(img), Inches(1), Inches(1), Inches(4), Inches(3))
+            prs.save(deck)
+            r = run("check_pptx.py", deck, "--strict")
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("picture covers text/table", r.stdout)
 
     def test_stats_rejects_mismatched_seeds(self):
         with tempfile.TemporaryDirectory() as d:

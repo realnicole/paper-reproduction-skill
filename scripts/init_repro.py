@@ -50,6 +50,7 @@ MAP = {
     "10_report/repro_scorecard.md": "repro_scorecard.md",
     "11_site/site_entry.json": "site_entry.json",
     "12_ppt/ppt_outline.md": "ppt_outline.md",
+    "12_ppt/ppt_layout_checklist.md": "ppt_layout_checklist.md",
     "repro_plan.md": "repro_plan.md",
     "final_checklist.md": "final_checklist.md",
 }

@@ -34,4 +34,5 @@
 - [ ] unrun/uncertain list
 - [ ] evidence check
 - [ ] site/PPT asked; public artifacts sanitized
+- [ ] PPT: `check_pptx.py --strict`; result figure area ≥50%; no picture/text/table overlap; no notes/paths/AI phrases
 - [ ] no core code edits; diffs recorded

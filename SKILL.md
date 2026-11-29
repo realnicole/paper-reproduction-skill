@@ -256,13 +256,21 @@ Required outputs (templates in `templates/`):
 - `05_metrics/metrics.csv` + `evidence_map.csv`: each metric/claim has a source.
 - `08_review/review.md` + `critical_review.md`; `09_innovation/innovation.md`.
 - `11_site/site_entry.json`; update `site/papers.json`, rebuild `site/index.html`.
-- Ask: “是否需要组会汇报 PPT？” only after report/site; use `templates/ppt_outline.md`; real figures only.
+- If a PPT is requested: use `templates/ppt_outline.md`; real figures only; result pages use a conclusion sentence + 2–3 bullets, with the figure at ≥50% of slide area.
+- Run presentation QA before delivery:
+
+```bash
+python scripts/check_pptx.py <deck>.pptx --strict --min-picture-area 0.5 --picture-pages 7-13
+```
+
+Fix any picture-over-text/table overlap, off-slide shape, speaker notes, local path, AI phrase, or result page below the picture-area target. Use `templates/ppt_layout_checklist.md` for the manual visual pass.
 
 Output quality rules:
 - separate **paper numbers**, **our numbers**, **our speculation**;
 - every number has a source; unrun = “未运行”;
 - no “best run” presented as mean;
-- paper figures labeled “论文原图，仅参考”.
+- paper figures labeled “论文原图，仅参考”;
+- no speaker notes or source/path footers in the final deck unless explicitly requested.
 
 ## 13. Phase 9 — Clean-room, archive, scorecard
 
@@ -299,8 +307,8 @@ Full mapping, reject conditions, and provenance: `docs/融合映射.md`. Every o
 
 `scripts/freeze_criteria.py`, `scripts/stats.py`, `scripts/trace_shapes.py` are part of the executable layer; templates alone are not enough.
 
-- `templates/`: `repro_plan.md`, `input_intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_criteria.md`, `repro_contract.json`, `baseline_alignment.md`, `metric_audit.md`, `data_leakage.md`, `code_paper_reconciliation.md`, `tensor_trace.md`, `training_dynamics.md`, `run_manifest.json`, `evidence_map.csv`, `difference_attribution.md`, `critical_review.md`, `repro_scorecard.md`, `results_report.md`, `code_guide.md`, `review.md`, `innovation.md`, `figure_plan.md`, `qualitative_rubric.md`, `site_entry.json`, `ppt_outline.md`, `run_log.md`, `change_log.md`.
-- `scripts/`: `init_repro.py`, `audit_repo.py`, `extract_contract.py`, `check_contract.py`, `check_evidence.py`, `stats.py`, `trace_shapes.py`, `freeze_criteria.py`, `build_site.py`, `add_paper.py`, `setup_skills.py`.
+- `templates/`: `repro_plan.md`, `input_intake.md`, `claim_map.md`, `experiment_matrix.csv`, `success_criteria.md`, `repro_contract.json`, `baseline_alignment.md`, `metric_audit.md`, `data_leakage.md`, `code_paper_reconciliation.md`, `tensor_trace.md`, `training_dynamics.md`, `run_manifest.json`, `evidence_map.csv`, `difference_attribution.md`, `critical_review.md`, `repro_scorecard.md`, `results_report.md`, `code_guide.md`, `review.md`, `innovation.md`, `figure_plan.md`, `qualitative_rubric.md`, `site_entry.json`, `ppt_outline.md`, `ppt_layout_checklist.md`, `run_log.md`, `change_log.md`.
+- `scripts/`: `init_repro.py`, `audit_repo.py`, `extract_contract.py`, `check_contract.py`, `check_evidence.py`, `stats.py`, `trace_shapes.py`, `freeze_criteria.py`, `check_pptx.py`, `build_site.py`, `add_paper.py`, `setup_skills.py`.
 
 ## 16. Stop/ask rules
 

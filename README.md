@@ -126,6 +126,7 @@ python scripts/check_evidence.py repro/<slug> --strict
 python scripts/stats.py 05_metrics/seed_metrics.csv --compare ours baseline  # matched seeds only
 python scripts/trace_shapes.py --demo                # smoke the tracer
 python scripts/audit_repo.py <repo> --out 01_repo_audit/auto_audit.md  # UTF-8 on Windows
+python scripts/check_pptx.py <deck>.pptx --strict --min-picture-area 0.5 --picture-pages 7-13
 ```
 
 
